@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giải đề cương Toán 11 HK I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: lớp học sôi nổi, rõ ràng — đọc được từ bàn cuối lớp 50 học sinh
+   IDEA: màn hình trình chiếu 16:9 — mỗi câu vừa khít một khung, lời giải bật ra từng bước
+   PICTURE: hình vẽ / biểu đồ / đường tròn chiếm cột phải, tô màu theo bước
+   COLOUR and TYPE: nền xanh trời sáng, dải xanh dương–ngọc, nhấn cam, xanh lá, hồng; Lexend (dễ đọc từ xa)
+   LAYOUT: header gọn + dải số câu + vùng câu hỏi cao 1 màn hình + thanh điều khiển dưới */
+:root{color-scheme:light;--bg:#f4faff;--ink:#10203a;--mut:#5a6a85;--line:#cfe0f5;--card:#ffffff;--blue:#2563eb;--blueT:#2563eb;--cor:#ff6a2b;--c2:#10b981;--c4:#ec4899;--c5:#f5b301;--yel:#fff4b8;--ok:#0aa06e;--bad:#e5372c;--k:1;--fs:calc(clamp(19px,1.05vw + 7px,34px)*var(--k))}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(160deg,#f7fbff 0%,#eef7ff 55%,#fff6ee 100%);color:var(--ink);font:400 var(--fs)/1.55 "Lexend","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.005em;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+b{font-weight:800}
+.katex{font-size:1.12em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(100deg,#1d4ed8 0%,#2563eb 45%,#06b6d4 100%);color:#fff;padding:.45em 2vw;display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.top h1{margin:0;font-size:1.05em;line-height:1.15;font-weight:800}
+.top p{margin:0;opacity:.9;font-size:.6em}
+.ttl{flex:1 1 auto}
+.bar{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;position:relative;z-index:1}
+.tab{background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:.25em .9em;font-size:.68em;font-weight:700;color:#fff;min-height:44px;transition:.2s}
+.tab:hover{background:rgba(255,255,255,.3)}
+.tab[aria-pressed=true]{background:#ffd23f;color:#10203a;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.tool{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;font-size:.62em;font-weight:700;min-width:48px;min-height:44px;padding:.1em .8em}
+.chips{display:flex;gap:.3em;padding:.4em 2vw;overflow-x:auto;scrollbar-width:thin;background:var(--card);box-shadow:0 2px 10px rgba(37,99,235,.08)}
+.chip{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-width:2.2em;min-height:40px;font-size:.62em;font-weight:700;transition:.15s}
+.chip:hover{transform:translateY(-2px);border-color:var(--blueT)}
+.chip.done{border-color:var(--c2);color:var(--c2)}
+.chip.on{background:linear-gradient(135deg,#ff6a2b,#ec4899);border-color:transparent;color:#fff;transform:scale(1.08)}
+</style>
+<header class="top">
+  <div class="ttl"><h1>Giải chi tiết đề cương cuối HK I — Toán 11</h1>
+  <p>TT GDNN-GDTX Dĩ An · 2026–2027 · <b>GV: Thầy Thành Đạt · 0353.724.688</b></p></div>
+  <div class="bar">
+    <button class="tab" data-p="1">Phần I</button>
+    <button class="tab" data-p="2">Phần II</button>
+    <button class="tab" data-p="3">Phần III</button>
+    <button class="tab" data-p="0">Bảng đáp án</button>
+        <button class="tool" id="resetLay" title="Đưa các cột về mặc định">⊞ Bố cục</button>
+    <button class="tool" id="fm" title="Chữ nhỏ hơn">A−</button>
+    <button class="tool" id="fp" title="Chữ to hơn">A+</button>
+    <button class="tool" id="fs" title="Toàn màn hình">⛶ Trình chiếu</button>
+  </div>
+</header>
+<nav class="chips" id="chips"></nav>
+
+<style>
+main{overflow:hidden;padding:1.6vh 2vw .8vh;width:100%;max-width:1920px;margin:0 auto}
+.qv{height:100%;display:flex;align-items:stretch}
+.pn{display:flex;flex-direction:column;min-width:0;min-height:0;background:color-mix(in srgb,#fff 55%,transparent);border-radius:18px;transition:flex-grow .15s}
+.pn.min{flex:0 0 3.1em!important;cursor:pointer}
+.pn.min .pb,.pn.min .tools{display:none}
+.pn.min .ph{writing-mode:vertical-rl;height:100%;justify-content:flex-start;padding:.6em .2em}
+.ph{display:flex;align-items:center;gap:.3em;padding:.2em .4em .25em;font-size:.55em;font-weight:700;color:var(--blueT);border-bottom:2px solid var(--line);flex-wrap:wrap}
+.ph .tt{flex:1;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:.2em}
+.tb{border:1.5px solid var(--line);background:#fff;border-radius:9px;min-width:2.3em;min-height:34px;font-size:.95em;font-weight:700;color:var(--ink);padding:0 .35em}
+.tb:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pb{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 18px 6px;scrollbar-width:thin;font-size:calc(1em*var(--pf,1));line-height:var(--lh,1.55)}
+.pn[data-p=f] .pb{display:flex;flex-direction:column;overflow:hidden;padding:6px}
+.gut{flex:0 0 16px;cursor:col-resize;display:grid;place-items:center;touch-action:none}
+.gut::before{content:"";width:5px;height:56px;border-radius:5px;background:var(--line);transition:.15s}
+.gut:hover::before,.gut.on::before{background:var(--cor);height:90px}
+.qh{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin-bottom:.4em}
+.qn{background:linear-gradient(135deg,#ff6a2b,#ec4899);color:#fff;font-weight:800;border-radius:14px;padding:.1em .7em;font-size:1.1em;box-shadow:0 5px 0 rgba(236,72,153,.25)}
+.qp{color:var(--blueT);background:color-mix(in srgb,var(--blueT) 12%,transparent);border-radius:999px;padding:.15em .8em;font-size:.62em;font-weight:700}
+.stem{font-size:1.02em;margin:0 0 .7em;background:var(--card);border-radius:18px;padding:.6em .9em;box-shadow:0 6px 20px rgba(37,99,235,.08);border-top:5px solid var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em;margin-bottom:.8em}
+.opt{display:flex;gap:.55em;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:.35em .7em;min-height:56px;transition:.2s;box-shadow:0 3px 0 var(--line)}
+.opt .L{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--blue)}
+.opt:nth-child(2) .L{background:var(--c2)}.opt:nth-child(3) .L{background:var(--cor)}.opt:nth-child(4) .L{background:var(--c4)}
+.opt:hover{transform:translateY(-2px);border-color:var(--blueT)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 30%,transparent);animation:pop .4s}
+.opt.ok .L{background:var(--ok)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.figbox{flex:1 1 auto;min-height:0;position:relative;background:var(--card);border-radius:22px;padding:1em;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 28px rgba(37,99,235,.12);border:2px solid var(--line)}
+.fsvg{flex:1 1 0;min-height:0;display:flex}
+.fsvg>svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.fsvg>svg.geo{touch-action:none;cursor:grab}.fsvg>svg.geo:active{cursor:grabbing}
+.fread{font-size:.72em;font-weight:500;background:color-mix(in srgb,var(--c5) 18%,#fff);border-radius:12px;padding:.25em .6em;margin-top:.3em;text-align:center}
+.fctl{display:flex;flex-wrap:wrap;gap:.3em;align-items:center;justify-content:center;margin-top:.35em}
+.fb{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.1em .8em;min-height:40px;font-size:.58em;font-weight:700;color:var(--blueT)}
+.fb:hover,.fb.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sl{display:flex;flex-direction:column;align-items:stretch;font-size:.55em;font-weight:600;color:var(--mut);flex:1 1 100%;order:-1}
+.sl input{accent-color:#ff5a1f;height:28px;width:100%}
+.fhint{font-size:.48em;color:var(--mut);text-align:center}
+.tkm{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:50;padding:3vh 3vw}
+.tkm[hidden]{display:none}
+.tkb{background:#fff;border-radius:20px;width:min(1000px,100%);max-height:90vh;display:flex;flex-direction:column;padding:1em;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tkh{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;font-size:.8em}.tkh .sp{flex:1}
+.tkb pre{flex:1;overflow:auto;background:#0f1b33;color:#d8e6ff;border-radius:12px;padding:1em;font:15px/1.5 ui-monospace,Consolas,monospace;margin:.6em 0 0;white-space:pre}
+.note{font-size:.75em;background:#fff4e5;border-left:6px solid var(--cor);padding:.5em .8em;border-radius:10px}
+.figbox{padding:.5em!important}
+.figbox.big{position:fixed;inset:3vh 3vw;z-index:30;box-shadow:0 0 0 100vmax rgba(10,20,40,.55)}
+.zoom{position:absolute;right:.5em;top:.4em;font-size:.5em;color:var(--mut);font-weight:700}
+.figcap{font-size:.58em;color:var(--mut);text-align:center;margin-top:.3em}
+@media(max-width:900px){body{overflow:auto;display:block}main{overflow:visible}.qv{display:block}.pb{overflow:visible}.gut{display:none}.pn{margin-bottom:1em}.pn.min{height:3em}.pn.min .ph{writing-mode:horizontal-tb}.pn[data-p=f] .pb{height:70vh}.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="view"><p>Đang tải lời giải…</p></main>
+
+<style>
+.steps{display:flex;flex-direction:column;gap:.5em}
+.st{display:none;gap:.6em;align-items:flex-start;background:var(--card);border-radius:16px;padding:.5em .8em;border-left:7px solid var(--sc,var(--blue));box-shadow:0 4px 14px rgba(37,99,235,.08)}
+.st:nth-child(4n+1){--sc:var(--blue)}.st:nth-child(4n+2){--sc:var(--c2)}.st:nth-child(4n+3){--sc:var(--cor)}.st:nth-child(4n){--sc:var(--c4)}
+.st.show{display:flex;animation:rise .45s cubic-bezier(.2,.9,.3,1.3)}
+.st.cur{box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 35%,transparent),0 8px 22px rgba(37,99,235,.15)}
+.st .no{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--sc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85em;margin-top:.1em}
+.st.res{background:linear-gradient(120deg,var(--yel),color-mix(in srgb,var(--yel) 60%,var(--card)));--sc:var(--cor);font-size:1.05em}
+.st .tx{flex:1;min-width:0;overflow:visible}
+.st .tx .katex-display{overflow-x:auto;overflow-y:hidden;padding:.1em 0}
+.katex-display{margin:.3em 0;overflow-x:auto;overflow-y:hidden}
+@keyframes rise{from{opacity:0;transform:translateX(-24px) scale(.97)}}
+.prog{height:8px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#06b6d4,#2563eb);transition:width .4s}
+.ctl{display:flex;gap:.4em;justify-content:center;flex-wrap:wrap;padding:.4em 1vw;background:var(--card);z-index:5}
+.cb{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:.1em 1em;min-height:48px;font-size:.66em;font-weight:700;transition:.15s}
+.cb:hover{border-color:var(--blueT);transform:translateY(-1px)}
+.cb.main{background:linear-gradient(135deg,#ff6a2b,#ec4899);border:0;color:#fff;min-width:13em;box-shadow:0 4px 0 rgba(236,72,153,.35)}
+.cb.main:active{transform:translateY(2px);box-shadow:none}
+.tf{width:100%;border-collapse:separate;border-spacing:0 .35em;margin-bottom:.6em}
+.tf td{background:var(--card);padding:.35em .6em;vertical-align:middle}
+.tf td:first-child{font-weight:800;color:#fff;background:var(--blue);border-radius:14px 0 0 14px;width:2em;text-align:center}
+.tf tr:nth-child(2) td:first-child{background:var(--c2)}.tf tr:nth-child(3) td:first-child{background:var(--cor)}.tf tr:nth-child(4) td:first-child{background:var(--c4)}
+.tf td:last-child{width:3.6em;text-align:center;border-radius:0 14px 14px 0}
+.badge{display:inline-grid;place-items:center;width:2em;height:2em;border-radius:12px;font-weight:800;border:2px dashed var(--line);color:transparent}
+.badge.Đ{background:var(--ok);color:#fff;border:0;animation:pop .4s}.badge.S{background:var(--bad);color:#fff;border:0;animation:pop .4s}
+.short{display:flex;gap:.4em;flex-wrap:wrap;align-items:center;margin-bottom:.8em;background:var(--card);border-radius:16px;padding:.5em .8em}
+.short input{font:inherit;font-size:max(16px,1em);width:7em;padding:.2em .5em;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.short .msg{font-weight:800}
+.hint{font-size:.5em;color:var(--mut);text-align:center;margin-top:1em}
+.ansv{height:100%;overflow-y:auto}
+.ans{width:100%;border-collapse:collapse;font-size:.8em;margin-bottom:1em;background:var(--card)}
+.ans td,.ans th{border:1px solid var(--line);padding:.2em;text-align:center}
+.ans th{background:color-mix(in srgb,var(--blueT) 12%,var(--card))}
+.ans a{color:var(--blueT);font-weight:800;text-decoration:none}
+.chart{flex:1;display:flex;align-items:flex-end;gap:.4em;min-height:200px;padding:.4em .2em 0}
+.col{flex:1;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.colb{width:100%;background:linear-gradient(180deg,#60a5fa,#2563eb);border-radius:10px 10px 0 0;transition:.4s}
+.col.hi .colb{background:linear-gradient(180deg,#ffb347,#ff6a2b)}
+.col.sel{outline:3px solid #10b981;outline-offset:3px;border-radius:10px}
+.colb{display:block}
+.col .cl{font-size:.5em;font-weight:700;white-space:nowrap}
+.col b{font-size:.75em}
+</style>
+<div id="tkm" class="tkm" hidden><div class="tkb"><div class="tkh"><b>Mã TikZ của hình (theo góc nhìn hiện tại)</b><span class="sp"></span><button class="cb cp">Sao chép</button><button class="cb x">Đóng</button></div><pre></pre></div></div>
+<div class="prog" id="prog"><i></i></div>
+<div class="ctl" id="ctl">
+  <button class="cb" id="prevQ">◀◀ Câu trước</button>
+  <button class="cb" id="hideS">◀ Ẩn bước</button>
+  <button class="cb main" id="nextS">Bước tiếp ▶</button>
+  <button class="cb" id="allS">Hiện hết</button>
+  <button class="cb" id="nextQ">Câu sau ▶▶</button>
+</div>
+
+<script type="text/plain" id="data">
+## p1-1 | B
+Q: Trên đường tròn lượng giác, cho góc lượng giác có số đo $\dfrac{\pi}{2}$ thì mọi góc lượng giác có cùng tia đầu và tia cuối với góc lượng giác trên đều có số đo dạng nào trong các dạng sau?
+O: A | $\dfrac{\pi}{2}+k3\pi,\ k\in\mathbb{Z}$
+O: B | $\dfrac{\pi}{2}+k2\pi,\ k\in\mathbb{Z}$
+O: C | $\dfrac{\pi}{2}+\dfrac{k\pi}{4},\ k\in\mathbb{Z}$
+O: D | $\dfrac{\pi}{2}+k\pi,\ k\in\mathbb{Z}$
+SP: circle|-270,90,450,810|\dfrac{\pi}{2}+k2\pi
+S: **Kiến thức:** Hai góc lượng giác có cùng tia đầu và cùng tia cuối thì số đo của chúng hơn kém nhau một số nguyên lần $2\pi$ (tức là một số nguyên vòng quay).
+S: Góc đã cho có số đo $\dfrac{\pi}{2}$, nên mọi góc cùng tia đầu, tia cuối với nó có số đo $$\dfrac{\pi}{2}+k2\pi,\quad k\in\mathbb{Z}.$$
+S: **Kiểm tra loại trừ:** Ở phương án D, lấy $k=1$ được $\dfrac{\pi}{2}+\pi=\dfrac{3\pi}{2}$: tia cuối chỉ xuống dưới, **không** trùng tia cuối của góc $\dfrac{\pi}{2}$. Tương tự A, C cũng sai.
+R: Chọn **B**.
+
+## p1-2 | A
+Q: Số điểm biểu diễn của góc $\alpha=\dfrac{3\pi}{5}+k2\pi\ (k\in\mathbb{Z})$ trên đường tròn lượng giác là
+O: A | $1$
+O: B | $5$
+O: C | $9$
+O: D | $6$
+SP: circle|-252,108,468,828|\dfrac{3\pi}{5}+k2\pi
+S: Khi $k$ tăng thêm $1$, góc tăng thêm $2\pi$ — điểm biểu diễn quay đúng **một vòng** rồi trở về chỗ cũ.
+S: Do đó mọi góc $\dfrac{3\pi}{5}+k2\pi$ đều có **cùng một** điểm biểu diễn $M$, ứng với góc $\dfrac{3\pi}{5}=108^\circ$.
+S: **Ghi nhớ:** Góc dạng $\alpha_0+\dfrac{k2\pi}{n}$ có đúng $n$ điểm biểu diễn. Ở đây $n=1$.
+R: Có **1** điểm biểu diễn. Chọn **A**.
+
+## p1-3 | B
+Q: Cho góc lượng giác $\alpha$ thỏa mãn $\cos\alpha=\dfrac34,\ \alpha\in\left(0;\dfrac{\pi}{2}\right)$. Tính $\sin\alpha$.
+O: A | $\dfrac29$
+O: B | $\dfrac{\sqrt7}{4}$
+O: C | $\dfrac{\sqrt7}{18}$
+O: D | $\dfrac{\sqrt3}{9}$
+S: Áp dụng hệ thức cơ bản: $\sin^2\alpha+\cos^2\alpha=1$.
+S: $\sin^2\alpha=1-\cos^2\alpha=1-\left(\dfrac34\right)^2=1-\dfrac{9}{16}=\dfrac{7}{16}$.
+S: Vì $\alpha\in\left(0;\dfrac{\pi}{2}\right)$ (góc phần tư thứ I) nên $\sin\alpha>0$.
+S: Suy ra $\sin\alpha=\sqrt{\dfrac{7}{16}}=\dfrac{\sqrt7}{4}$.
+R: Chọn **B**.
+
+## p1-4 | C
+Q: Cho $\alpha$ là góc lượng giác. Tìm khẳng định đúng trong các khẳng định sau.
+O: A | $\cos2\alpha=2\sin^2\alpha-1$
+O: B | $\sin2\alpha=2\sin\alpha$
+O: C | $\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}$
+O: D | $\tan2\alpha=\dfrac{2\tan\alpha}{1+\tan^2\alpha}$
+S: **Công thức nhân đôi:** $$\sin2\alpha=2\sin\alpha\cos\alpha;\quad \cos2\alpha=1-2\sin^2\alpha=2\cos^2\alpha-1;\quad \tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}.$$
+S: A sai vì đúng phải là $\cos2\alpha=1-2\sin^2\alpha$ (bị đổi dấu).
+S: B sai vì thiếu thừa số $\cos\alpha$: $\sin2\alpha=2\sin\alpha\cos\alpha$.
+S: D sai vì mẫu số phải là $1-\tan^2\alpha$. Còn C khớp đúng công thức.
+R: Chọn **C**.
+
+## p1-5 | D
+Q: Tìm khẳng định đúng trong các khẳng định sau.
+O: A | $\sin6x+\sin2x=2\cos4x\cos2x$
+O: B | $\cos6x+\cos2x=2\sin4x\sin2x$
+O: C | $\sin6x-\sin2x=-2\sin4x\sin2x$
+O: D | $\sin6x+\sin2x=2\sin4x\cos2x$
+S: **Công thức biến đổi tổng thành tích:** $$\sin a+\sin b=2\sin\tfrac{a+b}{2}\cos\tfrac{a-b}{2},\quad \sin a-\sin b=2\cos\tfrac{a+b}{2}\sin\tfrac{a-b}{2},\quad \cos a+\cos b=2\cos\tfrac{a+b}{2}\cos\tfrac{a-b}{2}.$$
+S: Với $a=6x,\ b=2x$ ta có $\dfrac{a+b}{2}=4x,\ \dfrac{a-b}{2}=2x$.
+S: $\sin6x+\sin2x=2\sin4x\cos2x$ ⇒ D đúng, A sai.
+S: $\cos6x+\cos2x=2\cos4x\cos2x$ ⇒ B sai. $\sin6x-\sin2x=2\cos4x\sin2x$ ⇒ C sai.
+R: Chọn **D**.
+
+## p1-6 | B
+Q: Cho $\sin a=-\dfrac12$. Tính giá trị $\cos2a$.
+O: A | $-1$
+O: B | $\dfrac12$
+O: C | $\dfrac34$
+O: D | $-\dfrac12$
+S: Vì đề cho $\sin a$, ta dùng công thức chỉ chứa $\sin$: $\cos2a=1-2\sin^2a$.
+S: $\cos2a=1-2\cdot\left(-\dfrac12\right)^2=1-2\cdot\dfrac14=1-\dfrac12=\dfrac12$.
+R: Chọn **B**.
+
+## p1-7 | C
+Q: Cho dãy số $(u_n)$ có $u_n=\dfrac{4n}{-n-4}$. Ba số hạng đầu tiên của dãy số đã cho là
+O: A | $u_1=\dfrac45,u_2=-\dfrac13,u_3=-\dfrac{19}{7}$
+O: B | $u_1=\dfrac{14}{5},u_2=-\dfrac{10}{3},u_3=\dfrac{33}{7}$
+O: C | $u_1=-\dfrac45,u_2=-\dfrac43,u_3=-\dfrac{12}{7}$
+O: D | $u_1=\dfrac{11}{5},u_2=-\dfrac73,u_3=-\dfrac{12}{7}$
+S: Thay lần lượt $n=1,\,2,\,3$ vào công thức $u_n=\dfrac{4n}{-n-4}$.
+S: $u_1=\dfrac{4\cdot1}{-1-4}=\dfrac{4}{-5}=-\dfrac45$.
+S: $u_2=\dfrac{4\cdot2}{-2-4}=\dfrac{8}{-6}=-\dfrac43$.
+S: $u_3=\dfrac{4\cdot3}{-3-4}=\dfrac{12}{-7}=-\dfrac{12}{7}$.
+R: Chọn **C**.
+
+## p1-8 | B
+Q: Cho dãy số $(u_n)$ xác định bởi $u_1=-1,\ u_{n+1}=5u_n-8,\ \forall n\ge1$. Mệnh đề nào sau đây là mệnh đề đúng?
+O: A | $u_n=2-3\cdot5^n$
+O: B | $u_n=2-3\cdot5^{n-1}$
+O: C | $u_n=2-3\cdot6^{n-1}$
+O: D | $u_n=-1-8\cdot5^{n-1}$
+S: Tính vài số hạng đầu: $u_1=-1,\ u_2=5\cdot(-1)-8=-13,\ u_3=5\cdot(-13)-8=-73$.
+S: Thử $n=1$: A cho $2-15=-13\ne-1$ (loại); D cho $-1-8=-9$ (loại); B và C đều cho $-1$.
+S: Thử $n=2$: B cho $2-3\cdot5=-13$ ✓; C cho $2-3\cdot6=-16\ne-13$ (loại).
+S: **Chứng minh B:** Đặt $v_n=u_n-2$. Ta có $u_{n+1}-2=5u_n-10=5(u_n-2)$, tức $v_{n+1}=5v_n$.
+S: $(v_n)$ là cấp số nhân có $v_1=u_1-2=-3$, công bội $q=5$ ⇒ $v_n=-3\cdot5^{n-1}$ ⇒ $u_n=2-3\cdot5^{n-1}$.
+R: Chọn **B**.
+
+## p1-9 | D
+Q: Cho dãy số $(u_n)$ xác định bởi $u_n=\dfrac{3n+20}{n+7},\ \forall n\ge1$. Mệnh đề nào sau đây đúng?
+O: A | $(u_n)$ là dãy số giảm.
+O: B | $(u_n)$ là dãy số giảm và không bị chặn.
+O: C | $(u_n)$ là dãy số tăng và không bị chặn.
+O: D | $(u_n)$ là dãy số tăng và bị chặn.
+S: Tách phân thức: $u_n=\dfrac{3n+20}{n+7}=\dfrac{3(n+7)-1}{n+7}=3-\dfrac{1}{n+7}$.
+S: **Tính tăng – giảm:** $u_{n+1}-u_n=\dfrac{1}{n+7}-\dfrac{1}{n+8}=\dfrac{1}{(n+7)(n+8)}>0$ với mọi $n\ge1$ ⇒ dãy **tăng**.
+S: **Bị chặn trên:** $\dfrac{1}{n+7}>0$ ⇒ $u_n\lt 3$.
+S: **Bị chặn dưới:** dãy tăng nên $u_n\ge u_1=\dfrac{23}{8}$. Vậy $\dfrac{23}{8}\le u_n\lt 3$: dãy **bị chặn**.
+R: Chọn **D**.
+
+## p1-10 | A
+Q: Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1=-10$ và công sai $d=13$. Tìm số hạng thứ 15 của cấp số cộng đã cho.
+O: A | $u_{15}=172$
+O: B | $u_{15}=162$
+O: C | $u_{15}=198$
+O: D | $u_{15}=185$
+S: Số hạng tổng quát của cấp số cộng: $u_n=u_1+(n-1)d$.
+S: $u_{15}=u_1+14d=-10+14\cdot13=-10+182=172$.
+R: Chọn **A**.
+
+## p1-11 | D
+Q: Cho cấp số cộng $(u_n)$ có $u_2=1$ và $u_3=8$. Số hạng $u_4$ là
+O: A | $9$
+O: B | $7$
+O: C | $56$
+O: D | $15$
+S: Công sai: $d=u_3-u_2=8-1=7$.
+S: $u_4=u_3+d=8+7=15$.
+R: Chọn **D**.
+
+## p1-12 | D
+Q: Cho cấp số cộng $(u_n)$ có $u_1=10$ và $u_9=2$. Công sai $d$ của cấp số cộng đã cho là
+O: A | $20$
+O: B | $12$
+O: C | $-8$
+O: D | $-1$
+S: Áp dụng $u_9=u_1+8d$.
+S: $2=10+8d\iff 8d=-8\iff d=-1$.
+R: Chọn **D**.
+
+## p1-13 | B
+Q: Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1=2$ và công sai $d=4$. Tính tổng của 24 số hạng đầu tiên.
+O: A | $S_{24}=1200$
+O: B | $S_{24}=1152$
+O: C | $S_{24}=1128$
+O: D | $S_{24}=2304$
+S: Tổng $n$ số hạng đầu: $S_n=\dfrac{n\left[2u_1+(n-1)d\right]}{2}$.
+S: $S_{24}=\dfrac{24\left(2\cdot2+23\cdot4\right)}{2}=12\cdot(4+92)=12\cdot96=1152$.
+R: Chọn **B**.
+
+## p1-14 | D
+Q: Cho cấp số nhân $(u_n)$ có $u_4=-4$ và $u_5=-5$. Tìm công bội $q$ của cấp số nhân đã cho.
+O: A | $q=-1$
+O: B | $q=\dfrac45$
+O: C | $q=1$
+O: D | $q=\dfrac54$
+S: Trong cấp số nhân: $u_5=u_4\cdot q$.
+S: $q=\dfrac{u_5}{u_4}=\dfrac{-5}{-4}=\dfrac54$.
+R: Chọn **D**.
+
+## p1-15 | B
+Q: Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=2$ và công bội $q=2$. Tìm số hạng $u_7$.
+O: A | $u_7=14$
+O: B | $u_7=128$
+O: C | $u_7=256$
+O: D | $u_7=512$
+S: Số hạng tổng quát của cấp số nhân: $u_n=u_1\cdot q^{n-1}$.
+S: $u_7=2\cdot2^{6}=2\cdot64=128$.
+R: Chọn **B**.
+
+## p1-16 | C
+Q: Cho mẫu số liệu ghép nhóm về quãng đường chạy bộ (km) như bảng bên. Tìm mốt của mẫu số liệu ghép nhóm trên (làm tròn kết quả đến hàng phần trăm).
+O: A | $4{,}27$
+O: B | $4{,}25$
+O: C | $4{,}23$
+O: D | $4{,}42$
+CHART: [2;2,5)|[2,5;3)|[3;3,5)|[3,5;4)|[4;4,5) # 2|4|4|1|6 # 4 # Quãng đường (km) — Số ngày
+S: **Bước 1 – Nhóm chứa mốt:** nhóm có tần số lớn nhất là $[4;\,4{,}5)$ với tần số $n_m=6$ (cột tô đỏ).
+S: **Bước 2 – Các đại lượng:** đầu mút trái $a_m=4$; độ dài nhóm $h=0{,}5$; nhóm liền trước có $n_{m-1}=1$; không có nhóm liền sau nên $n_{m+1}=0$.
+S: **Bước 3 – Công thức:** $$M_o=a_m+\dfrac{n_m-n_{m-1}}{(n_m-n_{m-1})+(n_m-n_{m+1})}\cdot h$$
+S: $M_o=4+\dfrac{6-1}{(6-1)+(6-0)}\cdot0{,}5=4+\dfrac{5}{11}\cdot0{,}5\approx4{,}227$.
+R: $M_o\approx4{,}23$. Chọn **C**.
+
+## p1-17 | C
+Q: Cho bảng số liệu ghép nhóm về độ tuổi và số lượng khách hàng của một cửa hàng như bảng bên. Tính giá trị đại diện của nhóm $[30;37)$.
+O: A | $30$
+O: B | $16{,}75$
+O: C | $33{,}5$
+O: D | $37$
+CHART: [23;30)|[30;37)|[37;44)|[44;51)|[51;58)|[58;65) # 9|11|10|8|12|14 # 1 # Khoảng tuổi — Số người
+S: Giá trị đại diện của nhóm $[a;b)$ là **trung điểm** của nhóm: $x=\dfrac{a+b}{2}$.
+S: Với nhóm $[30;37)$: $x=\dfrac{30+37}{2}=\dfrac{67}{2}=33{,}5$.
+R: Chọn **C**.
+
+## p1-18 | C
+Q: Cho mẫu số liệu ghép nhóm về thời gian chờ xe buýt (phút) và số lượt khách như bảng bên. Tìm mốt của mẫu số liệu ghép nhóm đã cho.
+O: A | $0{,}75$
+O: B | $0{,}86$
+O: C | $1{,}19$
+O: D | $0{,}81$
+CHART: [0;2)|[2;4)|[4;6)|[6;8)|[8;10) # 25|8|12|6|11 # 0 # Thời gian chờ (phút) — Số lượt khách
+S: **Nhóm chứa mốt:** $[0;2)$ có tần số lớn nhất $n_m=25$.
+S: $a_m=0$; $h=2$; không có nhóm liền trước nên $n_{m-1}=0$; nhóm liền sau $n_{m+1}=8$.
+S: $M_o=0+\dfrac{25-0}{(25-0)+(25-8)}\cdot2=\dfrac{25}{42}\cdot2=\dfrac{50}{42}\approx1{,}19$.
+R: Chọn **C**.
+
+## p1-19 | B
+Q: Cho mẫu số liệu ghép nhóm về khoảng tuổi và số người như bảng bên. Tìm tứ phân vị thứ hai $Q_2$ của mẫu số liệu ghép nhóm đã cho.
+O: A | $58{,}78$
+O: B | $44{,}41$
+O: C | $36{,}98$
+O: D | $35{,}98$
+CHART: [18;28)|[28;38)|[38;48)|[48;58)|[58;68) # 2|31|32|13|29 # 2 # Khoảng tuổi — Số người
+S: Cỡ mẫu: $n=2+31+32+13+29=107$.
+S: $Q_2$ (trung vị) ứng với vị trí $\dfrac{n}{2}=53{,}5$.
+S: Tần số tích lũy: $2;\ 33;\ 65;\ 78;\ 107$. Vì $33\lt 53{,}5\le65$ nên $Q_2$ thuộc nhóm $[38;48)$.
+S: Nhóm này có $a=38$, $h=10$, tần số $m=32$, tần số tích lũy của các nhóm trước $C=33$.
+S: $$Q_2=a+\dfrac{\frac n2-C}{m}\cdot h=38+\dfrac{53{,}5-33}{32}\cdot10=38+\dfrac{20{,}5}{32}\cdot10\approx44{,}41.$$
+R: Chọn **B**.
+
+## p1-20 | A
+Q: Cho tứ diện $SACD$. Giao tuyến giữa hai mặt phẳng $(SAD)$ và $(ACD)$ là đường thẳng nào trong các đường thẳng sau?
+O: A | $AD$
+O: B | $AC$
+O: C | $SC$
+O: D | $SA$
+FIG: tSACD
+L@1: A-S b
+L@1: A-C b
+L@3: A-D r d
+S: $A\in(SAD)$ và $A\in(ACD)$ ⇒ $A$ là **điểm chung thứ nhất**.
+S: $D\in(SAD)$ và $D\in(ACD)$ ⇒ $D$ là **điểm chung thứ hai**.
+S: Hai mặt phẳng phân biệt có hai điểm chung $A$ và $D$ ⇒ giao tuyến là đường thẳng $AD$: $(SAD)\cap(ACD)=AD$.
+R: Chọn **A**.
+
+## p1-21 | B
+Q: Cho tứ diện $SABC$. Gọi $M,Q$ lần lượt là trung điểm của các cạnh $BC, AB$. Gọi $I$ là giao điểm của $AM$ và $CQ$. Giao tuyến của hai mặt phẳng $(SAI)$ và $(SBC)$ là đường thẳng
+O: A | $AM$
+O: B | $SM$
+O: C | $IQ$
+O: D | $SB$
+FIG: tSABC
+PT: M=mid(B,C)
+PT: Q=mid(A,B)
+PT: I=x(A,M,C,Q)
+L@1: A-M b d
+L@1: C-Q g d
+L@4: S-M r
+S: Vì $I\in AM$ nên mặt phẳng $(SAI)$ chính là mặt phẳng $(SAM)$.
+S: $S$ là điểm chung thứ nhất của $(SAM)$ và $(SBC)$.
+S: $M\in BC\subset(SBC)$ và $M\in AM\subset(SAM)$ ⇒ $M$ là điểm chung thứ hai.
+S: Vậy $(SAI)\cap(SBC)=SM$.
+R: Chọn **B**.
+
+## p1-22 | A
+Q: Cho hình chóp tứ giác $S.BCDE$. Gọi $O$ là giao điểm của các đường thẳng $BD$ và $CE$. Gọi $P$ là điểm thuộc đoạn $SO$ sao cho $P$ khác điểm $S$ và điểm $O$. Tìm khẳng định **sai**.
+O: A | $PB\subset(SBC)$
+O: B | $BD\subset(SBD)$
+O: C | $PC\subset(SCE)$
+O: D | $O\in(SOD)$
+FIG: pBCDE
+PT: O=x(B,D,C,E)
+VAR: t|0.45|0.1|0.9|Vị trí $P$ trên $SO$
+PT: P=at(S,O,t)
+READ: '$\\dfrac{SP}{SO}\\approx'+t.toFixed(2).replace('.','{,}')+'$ — dù $P$ ở đâu, $PB$ vẫn không nằm trong $(SBC)$'
+L@0: B-D g d
+L@0: C-E g d
+L@0: S-O b d
+L@4: P-B r d
+S: B đúng: $B,D\in(SBD)$ ⇒ $BD\subset(SBD)$. D đúng: hiển nhiên $O\in(SOD)$.
+S: C đúng: $O\in CE\subset(SCE)$ ⇒ $SO\subset(SCE)$ ⇒ $P\in(SCE)$ ⇒ $PC\subset(SCE)$.
+S: Xét A: giả sử $P\in(SBC)$. Khi đó $SP$ – cũng là $SO$ – nằm trong $(SBC)$ ⇒ $O\in(SBC)\cap(BCDE)=BC$.
+S: Điều này vô lí vì $O$ là giao điểm hai đường chéo, nằm bên trong tứ giác, không thuộc $BC$. Vậy $P\notin(SBC)$ ⇒ $PB\not\subset(SBC)$.
+R: Khẳng định sai là **A**.
+
+## p1-23 | D
+Q: Cho hình chóp $O.ABC$. Các điểm $M,N,P$ tương ứng trên $OA,OB,OC$ sao cho $MN,NP,PM$ cắt mặt phẳng $(ABC)$ tương ứng tại các điểm $H,I,J$. Khi đó có thể kết luận gì về ba điểm $H,I,J$?
+O: A | $H,I,J$ cùng thuộc mặt phẳng $(OAB)$.
+O: B | $H,I,J$ tạo thành một tam giác.
+O: C | $H,I,J$ không cùng thuộc một mặt phẳng.
+O: D | $H,I,J$ thẳng hàng.
+FIG: pOABC
+PT: M=at(O,A,0.7)
+PT: N=at(O,B,0.5)
+PT: P=at(O,C,0.3)
+PT@2: H=x(M,N,A,B)
+PT@2: I=x(N,P,B,C)
+PT@2: J=x(M,P,A,C)
+L@1: M-N b
+L@1: N-P b
+L@1: P-M b
+L@2: M-H g d
+L@2: A-H g d
+L@2: N-I g d
+L@2: C-I g d
+L@2: M-J g d
+L@2: A-J g d
+L@3: H-I r
+S: Ba điểm $M,N,P$ xác định mặt phẳng $(MNP)$.
+S: $H\in MN\subset(MNP)$ và $H\in(ABC)$. Tương tự $I\in NP$, $J\in PM$ cũng thuộc cả $(MNP)$ và $(ABC)$.
+S: Vậy $H,I,J$ là các điểm chung của hai mặt phẳng phân biệt $(MNP)$ và $(ABC)$ ⇒ chúng cùng nằm trên **giao tuyến** của hai mặt phẳng đó.
+R: $H,I,J$ thẳng hàng. Chọn **D**.
+
+## p1-24 | D
+Q: Cho hình lập phương $ABCD.A'B'C'D'$. Gọi $O=AC\cap BD,\ O'=A'C'\cap B'D'$. Khi đó $A'C$ cắt mặt phẳng $(AB'D')$ tại điểm $G$ được xác định như thế nào?
+O: A | $G$ là giao điểm của $A'C$ với $OO'$.
+O: B | $G$ là giao điểm của $A'C$ với $AB'$.
+O: C | $G$ là giao điểm của $A'C$ với $AD'$.
+O: D | $G$ là giao điểm của $A'C$ với $AO'$.
+FIG: cube
+PT: O'=x(A',C',B',D')
+PT@3: G=x(A',C,A,O')
+L@0: A-B' v d
+L@0: A-D' v d
+L@0: B'-D' v
+L@1: A'-C' b
+L@1: A-C b d
+L@1: A'-C r d
+L@2: A-O' g d
+S: Chọn mặt phẳng phụ chứa $A'C$: mặt phẳng $(AA'C'C)$.
+S: Giao tuyến $(AA'C'C)\cap(AB'D')$: điểm $A$ chung; $O'\in A'C'\subset(AA'C'C)$ và $O'\in B'D'\subset(AB'D')$ ⇒ giao tuyến là $AO'$.
+S: Trong $(AA'C'C)$, gọi $G=A'C\cap AO'$. Vì $G\in AO'\subset(AB'D')$ nên $G=A'C\cap(AB'D')$.
+R: Chọn **D**.
+
+## p1-25 | B
+Q: Cho hình chóp $S.ABCD$ có đáy là hình thang $ABCD\ (AD\parallel BC)$. Gọi $E$ là giao điểm của $AB$ và $DC$, $N$ là trung điểm $SC$. Đường thẳng $DN$ cắt mặt phẳng $(SAB)$ tại $K$. Khẳng định nào sau đây **sai**?
+O: A | $DN\subset(SCE)$
+O: B | $KN\subset(SAB)$
+O: C | $S,E,K$ thẳng hàng.
+O: D | $SE=(SAB)\cap(SCD)$
+FIG: trapAD
+PT@1: E=x(A,B,D,C)
+PT: N=mid(S,C)
+PT@3: K=x(D,N,S,E)
+L@1: B-E g d
+L@1: C-E g d
+L@1: S-E b
+L@3: D-K r d
+S: $E=AB\cap DC$ ⇒ $E\in(SAB)$ và $E\in(SCD)$; $S$ cũng chung ⇒ $(SAB)\cap(SCD)=SE$. **D đúng**.
+S: Vì $E\in DC$ nên $(SCE)$ chính là $(SCD)$, mà $DN\subset(SCD)$. **A đúng**.
+S: Trong $(SCD)$, gọi $K=DN\cap SE$. Khi đó $K\in SE\subset(SAB)$ ⇒ $K=DN\cap(SAB)$ và $S,E,K$ thẳng hàng. **C đúng**.
+S: $N$ là trung điểm $SC$ nên $N\notin(SAB)$ ⇒ $KN\not\subset(SAB)$. **B sai**.
+R: Chọn **B**.
+
+## p1-26 | C
+Q: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M,N$ lần lượt là trung điểm của $SA$ và $SC$. Đường thẳng $MN$ song song với đường thẳng nào?
+O: A | $BC$
+O: B | $SO$
+O: C | $AC$
+O: D | $BD$
+FIG: pyr
+PT: O=x(A,C,B,D)
+PT: M=mid(S,A)
+PT: N=mid(S,C)
+L@1: A-C b d
+L@2: M-N r d
+S: Xét tam giác $SAC$ có $M$ là trung điểm $SA$, $N$ là trung điểm $SC$.
+S: ⇒ $MN$ là **đường trung bình** của $\Delta SAC$ ⇒ $MN\parallel AC$.
+R: Chọn **C**.
+
+## p1-27 | A
+Q: Cho hình chóp $S.DABC$ có đáy là hình bình hành. Gọi $D',A',B',C'$ lần lượt là trung điểm của các cạnh $SD,SA,SB,SC$. Đường thẳng nào **không** song song với $D'A'$?
+O: A | $SB$
+O: B | $DA$
+O: C | $B'C'$
+O: D | $BC$
+FIG: pDABC
+PT: D'=mid(S,D)
+PT: A'=mid(S,A)
+PT: B'=mid(S,B)
+PT: C'=mid(S,C)
+L@1: D'-A' r d
+L@2: B'-C' b
+L@3: S-B g
+S: $D'A'$ là đường trung bình của $\Delta SDA$ ⇒ $D'A'\parallel DA$ (B song song).
+S: $B'C'$ là đường trung bình của $\Delta SBC$ ⇒ $B'C'\parallel BC$. Đáy $DABC$ là hình bình hành nên $BC\parallel DA$ ⇒ $D'A'\parallel BC$ và $D'A'\parallel B'C'$ (C, D song song).
+S: $SB$ cắt mặt phẳng đáy tại $B$, còn $D'A'$ song song với đáy ⇒ $SB$ không cùng phương với $D'A'$.
+R: Chọn **A**.
+
+## p1-28 | D
+Q: Cho hình chóp $S.ABCD$ có đáy là hình chữ nhật. Mặt phẳng $(\alpha)$ cắt các cạnh $SA,SB,SC,SD$ lần lượt tại $M,N,P,Q$. Gọi $I$ là giao điểm của $MN$ và $PQ$. Đường thẳng $SI$ song song với đường thẳng nào?
+O: A | $AD$
+O: B | $BD$
+O: C | $AC$
+O: D | $AB$
+FIG: pyr
+PT: M=at(S,A,0.6)
+PT: N=at(S,B,0.4)
+PT: P=at(S,C,0.4)
+PT: Q=at(S,D,0.6)
+PT@1: I=x(M,N,Q,P)
+L@1: M-I b d
+L@1: Q-I b
+L@3: S-I r
+L@2: A-B g d
+L@2: C-D g
+S: $I=MN\cap PQ$ với $MN\subset(SAB)$, $PQ\subset(SCD)$ ⇒ $I$ là điểm chung của $(SAB)$ và $(SCD)$. Cùng với $S$ ⇒ $(SAB)\cap(SCD)=SI$.
+S: Hai mặt phẳng $(SAB)$ và $(SCD)$ lần lượt chứa hai đường thẳng song song $AB\parallel CD$ (đáy là hình chữ nhật).
+S: **Định lí về giao tuyến:** giao tuyến $SI$ song song với $AB$ và $CD$.
+R: Chọn **D**.
+
+## p1-29 | B
+Q: Cho hình chóp $S.ABCD$ có đáy là hình thang đáy lớn $AB$. Gọi $G$ và $K$ lần lượt là trung điểm của các cạnh $AD$ và $BC$. Tìm khẳng định đúng.
+O: A | $GK\parallel(SAC)$
+O: B | $GK\parallel(SAB)$
+O: C | $GK\parallel(SBC)$
+O: D | $GK\parallel(ABCD)$
+FIG: trapAB
+PT: G=mid(A,D)
+PT: K=mid(B,C)
+L@1: G-K r d
+L@2: A-B b d
+S: Hình thang $ABCD$ ($AB\parallel CD$) có $G,K$ là trung điểm hai cạnh bên ⇒ $GK$ là **đường trung bình** ⇒ $GK\parallel AB$.
+S: $AB\subset(SAB)$ và $GK\not\subset(SAB)$ ⇒ $GK\parallel(SAB)$.
+S: D sai vì $GK\subset(ABCD)$; C sai vì $K\in BC\subset(SBC)$; A sai vì $GK$ cắt $AC$ (tại trung điểm của $AC$).
+R: Chọn **B**.
+
+## p1-30 | A
+Q: Cho tứ diện $ABCD$. Gọi $G_1$ và $G_2$ lần lượt là trọng tâm các tam giác $CBD$ và $ABD$. Khẳng định nào sau đây **sai**?
+O: A | $G_1G_2\parallel(CBD)$
+O: B | $G_1G_2=\dfrac13AC$
+O: C | $G_1G_2\parallel(ACB)$
+O: D | $G_1G_2\parallel(ACD)$
+FIG: tABCD
+PT: M=mid(B,D)
+PT: G1=cen(C,B,D)
+PT: G2=cen(A,B,D)
+L@1: C-M g d
+L@1: A-M g d
+L@2: G1-G2 r d
+L@2: A-C b
+S: Gọi $M$ là trung điểm $BD$. Theo tính chất trọng tâm: $G_1\in CM,\ \dfrac{MG_1}{MC}=\dfrac13$ và $G_2\in AM,\ \dfrac{MG_2}{MA}=\dfrac13$.
+S: Trong $\Delta MAC$: $\dfrac{MG_1}{MC}=\dfrac{MG_2}{MA}=\dfrac13$ ⇒ $G_1G_2\parallel AC$ và $G_1G_2=\dfrac13AC$ (định lí Ta-lét đảo). **B đúng**.
+S: $AC\subset(ACB)$ và $AC\subset(ACD)$ ⇒ $G_1G_2\parallel(ACB)$, $G_1G_2\parallel(ACD)$. **C, D đúng**.
+S: $G_1$ là trọng tâm $\Delta CBD$ nên $G_1\in(CBD)$ ⇒ $G_1G_2$ cắt $(CBD)$ tại $G_1$. **A sai**.
+R: Chọn **A**.
+
+## p1-31 | B
+Q: Cho lăng trụ $ABC.A'B'C'$. Gọi $M,N$ lần lượt là trung điểm của $A'B'$ và $CC'$. Khi đó đường thẳng $CB'$ song song với mặt phẳng
+O: A | $(B'MN)$
+O: B | $(AC'M)$
+O: C | $(A'CM)$
+O: D | $(BCM)$
+FIG: prism
+PT: M=mid(A',B')
+PT: N=mid(C,C')
+PT@1: O=x(A,C',A',C)
+L@1: A-C' b d
+L@1: A'-C g d
+L@2: A-M b d
+L@2: C'-M b
+L@3: M-O r d
+L@3: B'-C r
+S: Gọi $O=AC'\cap A'C$. Vì $ACC'A'$ là hình bình hành nên $O$ là trung điểm của $A'C$.
+S: Trong $\Delta A'B'C$: $M$ là trung điểm $A'B'$, $O$ là trung điểm $A'C$ ⇒ $MO$ là đường trung bình ⇒ $MO\parallel B'C$.
+S: $MO\subset(AC'M)$ và $CB'\not\subset(AC'M)$ ⇒ $CB'\parallel(AC'M)$.
+S: Loại: $B'\in(B'MN)$; $C\in(A'CM)$; $C\in(BCM)$ ⇒ $CB'$ có điểm chung với các mặt phẳng đó.
+R: Chọn **B**.
+
+## p1-32 | D
+Q: Cho hình chóp $S.ABCD$. Gọi $G,H$ tương ứng là trọng tâm của các tam giác $SAB$ và $SBC$. Giao tuyến của hai mặt phẳng $(ABCD)$ và $(BGH)$ là đường thẳng nào?
+O: A | Đường thẳng đi qua $B$ và song song với $CD$.
+O: B | Đường thẳng $BH$.
+O: C | Đường thẳng $BD$.
+O: D | Đường thẳng đi qua $B$ và song song với $AC$.
+FIG: pyr
+PT: M=mid(A,B)
+PT: N=mid(B,C)
+PT: G=cen(S,A,B)
+PT: H=cen(S,B,C)
+PT@4: X=par(B,A,C,0.55)
+PT@4: Y=par(B,A,C,-0.55)
+L@1: S-M g d
+L@1: S-N g
+L@2: G-H r d
+L@2: M-N b d
+L@2: A-C b d
+L@4: X-Y r
+S: Gọi $M,N$ là trung điểm $AB, BC$. Theo tính chất trọng tâm: $\dfrac{SG}{SM}=\dfrac{SH}{SN}=\dfrac23$ ⇒ $GH\parallel MN$.
+S: $MN$ là đường trung bình của $\Delta ABC$ ⇒ $MN\parallel AC$. Suy ra $GH\parallel AC$.
+S: $B$ là điểm chung của $(BGH)$ và $(ABCD)$; hai mặt phẳng lần lượt chứa hai đường thẳng song song $GH\parallel AC$.
+S: Theo định lí giao tuyến: giao tuyến là đường thẳng **qua $B$ và song song với $AC$**.
+R: Chọn **D**.
+
+## p1-33 | A
+Q: Cho hình vuông $ABCD$ và tam giác đều $SAB$ nằm trong hai mặt phẳng khác nhau. Gọi $M$ là điểm di động trên đoạn $AB$ (khác $A,B$). Qua $M$ vẽ mặt phẳng $(\alpha)$ song song với $(SAD)$. Đa giác tạo bởi các đoạn giao tuyến của $(\alpha)$ với hình chóp $S.ABCD$ là hình gì?
+O: A | Hình thang.
+O: B | Hình vuông.
+O: C | Hình tam giác.
+O: D | Hình bình hành.
+FIG: pyr
+VAR: t|0.4|0.1|0.9|Kéo để di chuyển $M$ trên $AB$
+PT: M=at(A,B,t)
+PT@1: N=at(D,C,t)
+PT@2: Q=at(B,S,1-t)
+PT@3: P=at(S,C,t)
+READ: '$\\dfrac{AM}{AB}\\approx'+t.toFixed(2).replace('.','{,}')+'$: $MN=AD$, $PQ\\approx'+t.toFixed(2).replace('.','{,}')+'\\,BC$ ⇒ luôn là hình thang'
+L@1: M-N r d
+L@2: M-Q r d
+L@3: Q-P r
+L@4: P-N r
+POLY@5: M,N,P,Q
+S: Mặt đáy: $(ABCD)\cap(SAD)=AD$ ⇒ qua $M$ kẻ $MN\parallel AD$ ($N\in CD$).
+S: Mặt $(SAB)$: $(SAB)\cap(SAD)=SA$ ⇒ qua $M$ kẻ $MQ\parallel SA$ ($Q\in SB$).
+S: Mặt $(SBC)$: $BC\parallel AD$ nên $BC\parallel(\alpha)$ ⇒ qua $Q$ kẻ $QP\parallel BC$ ($P\in SC$).
+S: Mặt $(SCD)$: nối $P$ với $N$.
+S: Thiết diện $MNPQ$ có $MN\parallel AD\parallel BC\parallel PQ$ ⇒ $MN\parallel PQ$; mà $PQ\lt BC=MN$ ⇒ $MNPQ$ là **hình thang**.
+R: Chọn **A**.
+
+## p1-34 | A
+Q: Cho hình lăng trụ $ABC.A'B'C'$. Gọi $I,J,K$ lần lượt là trọng tâm các tam giác $ABC,\ ACC',\ A'B'C'$. Mặt phẳng nào sau đây song song với $(IJK)$?
+O: A | $(BB'C)$
+O: B | $(CC'A)$
+O: C | $(AA'B)$
+O: D | $(BCA')$
+FIG: prism
+PT: E=mid(A,C)
+PT: I=cen(A,B,C)
+PT: J=cen(A,C,C')
+PT: K=cen(A',B',C')
+L@1: B-E g d
+L@1: C'-E g d
+L@2: I-J r d
+L@2: B-C' b
+L@3: I-K r d
+L@4: B-B' b
+S: Gọi $E$ là trung điểm $AC$. $I$ là trọng tâm $\Delta ABC$ ⇒ $\dfrac{EI}{EB}=\dfrac13$; $J$ là trọng tâm $\Delta ACC'$ ⇒ $\dfrac{EJ}{EC'}=\dfrac13$.
+S: Trong $\Delta EBC'$: $\dfrac{EI}{EB}=\dfrac{EJ}{EC'}$ ⇒ $IJ\parallel BC'$ (Ta-lét đảo).
+S: $I$ và $K$ là trọng tâm hai đáy tương ứng ⇒ $IK\parallel AA'\parallel BB'$.
+S: $(IJK)$ chứa hai đường cắt nhau $IJ, IK$ lần lượt song song với $BC', BB'$ nằm trong $(BB'C'C)$ ⇒ $(IJK)\parallel(BB'C'C)$, chính là $(BB'C)$.
+R: Chọn **A**.
+
+## p1-35 | C
+Q: Khẳng định nào sau đây đúng?
+O: A | Phép chiếu song song bảo toàn tính vuông góc.
+O: B | Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng trùng nhau.
+O: C | Hình chiếu song song của hai đường thẳng song song là hai đường thẳng song song hoặc trùng nhau.
+O: D | Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng song song.
+S: **Tính chất:** Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng **song song hoặc trùng nhau**.
+S: D thiếu trường hợp trùng nhau; B chỉ là một trường hợp riêng; A sai vì phép chiếu song song không giữ nguyên góc (ví dụ hình vuông có thể chiếu thành hình bình hành).
+R: Chọn **C**.
+
+## p1-36 | D
+Q: Cho hình lăng trụ $ABC.A'B'C'$. Hình chiếu song song của điểm $C'$ lên mặt phẳng $(ABB'A')$ theo phương $BC$ là điểm nào?
+O: A | Điểm $A$.
+O: B | Điểm $A'$.
+O: C | Điểm $B$.
+O: D | Điểm $B'$.
+FIG: prism
+L@1: C'-B' r
+L@1: B-C b
+POLY@2: A,B,B',A'
+S: Qua $C'$ kẻ đường thẳng song song với $BC$: vì $BCC'B'$ là hình bình hành nên đường đó chính là $C'B'$.
+S: $C'B'$ cắt mặt phẳng $(ABB'A')$ tại $B'$ ⇒ hình chiếu của $C'$ là $B'$.
+R: Chọn **D**.
+
+## p1-37 | C
+Q: Cho hai dãy số $(u_n)$ và $(v_n)$ có $\lim u_n=12$ và $\lim v_n=-1$. Tính giới hạn $\lim(u_n-v_n)$.
+O: A | $11$
+O: B | $-13$
+O: C | $13$
+O: D | $-12$
+S: Giới hạn của hiệu bằng hiệu các giới hạn: $\lim(u_n-v_n)=\lim u_n-\lim v_n$.
+S: $=12-(-1)=13$.
+R: Chọn **C**.
+
+## p1-38 | D
+Q: Cho cấp số nhân lùi vô hạn $(u_n)$ với $u_n=\dfrac{7}{6^n}$. Tổng của cấp số nhân này bằng
+O: A | $\dfrac{14}{5}$
+O: B | $1$
+O: C | $7$
+O: D | $\dfrac75$
+S: Số hạng đầu: $u_1=\dfrac76$. Công bội: $q=\dfrac{u_{n+1}}{u_n}=\dfrac{7/6^{n+1}}{7/6^n}=\dfrac16$, thỏa $|q|\lt 1$.
+S: Tổng cấp số nhân lùi vô hạn: $S=\dfrac{u_1}{1-q}=\dfrac{\frac76}{1-\frac16}=\dfrac{\frac76}{\frac56}=\dfrac75$.
+R: Chọn **D**.
+
+## p1-39 | D
+Q: Cho dãy số $(u_n)$ thỏa mãn $\lim(u_n+1)=0$. Giá trị của $\lim u_n$ bằng
+O: A | $1$
+O: B | $0$
+O: C | $+\infty$
+O: D | $-1$
+S: Viết $u_n=(u_n+1)-1$.
+S: $\lim u_n=\lim(u_n+1)-\lim1=0-1=-1$.
+R: Chọn **D**.
+
+## p1-40 | D
+Q: Tính giới hạn $\lim\dfrac{12n+3}{16n-8}$ được kết quả là
+O: A | $\dfrac74$
+O: B | $0$
+O: C | $-\dfrac38$
+O: D | $\dfrac34$
+S: Chia cả tử và mẫu cho $n$ (lũy thừa cao nhất): $\dfrac{12n+3}{16n-8}=\dfrac{12+\frac3n}{16-\frac8n}$.
+S: Khi $n\to+\infty$: $\dfrac3n\to0,\ \dfrac8n\to0$ ⇒ giới hạn bằng $\dfrac{12}{16}=\dfrac34$.
+R: Chọn **D**.
+
+## p1-41 | B
+Q: Giới hạn $\lim\left(\sqrt{n^2-5n+1}-n\right)$ bằng
+O: A | $\dfrac52$
+O: B | $-\dfrac52$
+O: C | $-5$
+O: D | $\dfrac12$
+S: Dạng $\infty-\infty$ ⇒ nhân, chia với biểu thức liên hợp: $$\sqrt{n^2-5n+1}-n=\dfrac{(n^2-5n+1)-n^2}{\sqrt{n^2-5n+1}+n}=\dfrac{-5n+1}{\sqrt{n^2-5n+1}+n}.$$
+S: Chia tử và mẫu cho $n$: $=\dfrac{-5+\frac1n}{\sqrt{1-\frac5n+\frac1{n^2}}+1}$.
+S: Khi $n\to+\infty$: giới hạn bằng $\dfrac{-5}{1+1}=-\dfrac52$.
+R: Chọn **B**.
+
+## p1-42 | A
+Q: Tính giới hạn của dãy số $u_n=\dfrac{3n^3+3n-4}{2n-3}$.
+O: A | $+\infty$
+O: B | $1$
+O: C | $\dfrac32$
+O: D | $0$
+S: Bậc tử ($3$) lớn hơn bậc mẫu ($1$). Đặt nhân tử: $u_n=\dfrac{n^3\left(3+\frac3{n^2}-\frac4{n^3}\right)}{n\left(2-\frac3n\right)}=n^2\cdot\dfrac{3+\frac3{n^2}-\frac4{n^3}}{2-\frac3n}$.
+S: $n^2\to+\infty$ và phân thức $\to\dfrac32>0$ ⇒ $\lim u_n=+\infty$.
+R: Chọn **A**.
+
+## p1-43 | D
+Q: Tính giới hạn $\lim\dfrac{5-5n}{-4n^2+6n-10}$.
+O: A | $-\dfrac45$
+O: B | $-\dfrac12$
+O: C | $\dfrac12$
+O: D | $0$
+S: Bậc tử ($1$) nhỏ hơn bậc mẫu ($2$). Chia tử và mẫu cho $n^2$: $\dfrac{\frac5{n^2}-\frac5n}{-4+\frac6n-\frac{10}{n^2}}$.
+S: Tử $\to0$, mẫu $\to-4$ ⇒ giới hạn bằng $\dfrac{0}{-4}=0$.
+R: Chọn **D**.
+
+## p1-44 | B
+Q: Tính giới hạn $\lim\dfrac{\sqrt{4n^2-2n+2}}{6n-5}$.
+O: A | $-\dfrac25$
+O: B | $\dfrac13$
+O: C | $-\dfrac{\sqrt5}{5}$
+O: D | $\dfrac23$
+S: Với $n>0$: $\sqrt{4n^2-2n+2}=n\sqrt{4-\frac2n+\frac2{n^2}}$.
+S: $\dfrac{n\sqrt{4-\frac2n+\frac2{n^2}}}{n\left(6-\frac5n\right)}=\dfrac{\sqrt{4-\frac2n+\frac2{n^2}}}{6-\frac5n}\to\dfrac{\sqrt4}{6}=\dfrac26=\dfrac13$.
+R: Chọn **B**.
+
+## p1-45 | D
+Q: Tính giới hạn $\lim\limits_{x\to4}\dfrac{4x^2+5x-84}{9x-36}$.
+O: A | $\dfrac73$
+O: B | $-\dfrac19$
+O: C | $\dfrac49$
+O: D | $\dfrac{37}{9}$
+S: Thay $x=4$: tử $=64+20-84=0$, mẫu $=36-36=0$ ⇒ dạng $\dfrac00$, cần phân tích nhân tử $(x-4)$.
+S: $4x^2+5x-84=(x-4)(4x+21)$ và $9x-36=9(x-4)$.
+S: $\lim\limits_{x\to4}\dfrac{(x-4)(4x+21)}{9(x-4)}=\lim\limits_{x\to4}\dfrac{4x+21}{9}=\dfrac{16+21}{9}=\dfrac{37}{9}$.
+R: Chọn **D**.
+
+## p1-46 | B
+Q: Tính giới hạn $\lim\limits_{x\to5}(-4x^2+5x-2)$.
+O: A | $+\infty$
+O: B | $-77$
+O: C | $-73$
+O: D | $-75$
+S: Hàm đa thức liên tục tại $x=5$ nên giới hạn bằng giá trị tại $5$.
+S: $-4\cdot5^2+5\cdot5-2=-100+25-2=-77$.
+R: Chọn **B**.
+
+## p1-47 | C
+Q: Cho $f(x)$ và $g(x)$ là các hàm số liên tục tại $x=0$. Biết $g(0)=-3$ và $\lim\limits_{x\to0}[f(x)+4g(x)]=-4$. Khi đó
+O: A | $f(0)=9$
+O: B | $f(0)=-1$
+O: C | $f(0)=8$
+O: D | $f(0)=-8$
+S: $f, g$ liên tục tại $0$ ⇒ $\lim\limits_{x\to0}[f(x)+4g(x)]=f(0)+4g(0)$.
+S: $f(0)+4\cdot(-3)=-4\iff f(0)-12=-4\iff f(0)=8$.
+R: Chọn **C**.
+
+## p1-48 | A
+Q: Cho $\lim\limits_{x\to-2}f(x)=5$. Giá trị của $\lim\limits_{x\to-2}[2f(x)+5x-3]$ bằng
+O: A | $-3$
+O: B | $-8$
+O: C | $23$
+O: D | $3$
+S: Áp dụng các quy tắc giới hạn tổng, tích với hằng số.
+S: $\lim\limits_{x\to-2}[2f(x)+5x-3]=2\cdot5+5\cdot(-2)-3=10-10-3=-3$.
+R: Chọn **A**.
+
+## p1-49 | C
+Q: $\lim\limits_{x\to(-3)^-}\dfrac{-4x-5}{-x-3}$ bằng
+O: A | $-4$
+O: B | $7$
+O: C | $+\infty$
+O: D | $-\infty$
+S: **Tử số:** $\lim\limits_{x\to(-3)^-}(-4x-5)=12-5=7>0$.
+S: **Mẫu số:** $x\to(-3)^-$ nghĩa là $x\lt -3$ ⇒ $-x>3$ ⇒ $-x-3>0$, và $-x-3\to0$. Vậy mẫu $\to0^+$.
+S: Tử dương chia mẫu dương tiến về $0$ ⇒ kết quả $+\infty$.
+R: Chọn **C**.
+
+## p1-50 | D
+Q: Tính giới hạn $\lim\limits_{x\to0}\left(-\dfrac{\sqrt{4-3x}-2}{4x}\right)$.
+O: A | $-3$
+O: B | $\dfrac34$
+O: C | $-\dfrac12$
+O: D | $\dfrac{3}{16}$
+S: Dạng $\dfrac00$ có căn ⇒ nhân liên hợp: $\sqrt{4-3x}-2=\dfrac{(4-3x)-4}{\sqrt{4-3x}+2}=\dfrac{-3x}{\sqrt{4-3x}+2}$.
+S: $-\dfrac{\sqrt{4-3x}-2}{4x}=-\dfrac{-3x}{4x\left(\sqrt{4-3x}+2\right)}=\dfrac{3}{4\left(\sqrt{4-3x}+2\right)}$.
+S: Khi $x\to0$: $\dfrac{3}{4(\sqrt4+2)}=\dfrac{3}{4\cdot4}=\dfrac3{16}$.
+R: Chọn **D**.
+
+## p1-51 | C
+Q: Tính giới hạn $\lim\limits_{x\to+\infty}\dfrac{4x+2}{5x^2+x+6}$.
+O: A | $\dfrac54$
+O: B | $\dfrac13$
+O: C | $0$
+O: D | $\dfrac45$
+S: Bậc tử ($1$) nhỏ hơn bậc mẫu ($2$). Chia tử và mẫu cho $x^2$: $\dfrac{\frac4x+\frac2{x^2}}{5+\frac1x+\frac6{x^2}}$.
+S: Tử $\to0$, mẫu $\to5$ ⇒ giới hạn bằng $0$.
+R: Chọn **C**.
+
+## p1-52 | C
+Q: Tính giới hạn $\lim\limits_{x\to-\infty}\dfrac{-9x^3-9x^2-6x+5}{-4x^3-5x^2+x+8}$.
+O: A | $\dfrac49$
+O: B | $-\dfrac54$
+O: C | $\dfrac94$
+O: D | $\dfrac58$
+S: Tử và mẫu cùng bậc $3$. Chia cho $x^3$: $\dfrac{-9-\frac9x-\frac6{x^2}+\frac5{x^3}}{-4-\frac5x+\frac1{x^2}+\frac8{x^3}}$.
+S: Khi $x\to-\infty$: giới hạn bằng tỉ số hệ số bậc cao nhất $\dfrac{-9}{-4}=\dfrac94$.
+R: Chọn **C**.
+
+## p1-53 | B
+Q: Tính giới hạn $\lim\limits_{x\to-\infty}(4x^2-3x-6)$.
+O: A | $-6$
+O: B | $+\infty$
+O: C | $4$
+O: D | $-\infty$
+S: $4x^2-3x-6=x^2\left(4-\dfrac3x-\dfrac6{x^2}\right)$.
+S: Khi $x\to-\infty$: $x^2\to+\infty$ và ngoặc $\to4>0$ ⇒ giới hạn bằng $+\infty$.
+R: Chọn **B**.
+
+## p1-54 | C
+Q: Cho hàm số $y=\dfrac{8x+2}{5x+3}$. Hàm số gián đoạn tại điểm nào sau đây?
+O: A | $x=2$
+O: B | $x=9$
+O: C | $x=-\dfrac35$
+O: D | $x=12$
+S: Hàm phân thức liên tục trên từng khoảng của tập xác định, chỉ gián đoạn tại điểm làm mẫu bằng $0$.
+S: $5x+3=0\iff x=-\dfrac35$.
+R: Chọn **C**.
+
+## p1-55 | C
+Q: Hàm số nào sau đây **không** liên tục trên khoảng $(3;+\infty)$?
+O: A | $y=\dfrac{x}{x-3}$
+O: B | $y=\sin x+4$
+O: C | $y=\dfrac{4}{x^2-49}$
+O: D | $y=x^2-2x+4$
+S: A: xác định với $x\ne3$, nên liên tục trên $(3;+\infty)$. B, D: liên tục trên $\mathbb{R}$.
+S: C: $x^2-49=0\iff x=\pm7$; mà $7\in(3;+\infty)$ ⇒ hàm số không xác định, gián đoạn tại $x=7$.
+R: Chọn **C**.
+
+## p1-56 | B
+Q: Hàm số $f(x)=\sqrt{-x^2-2x+3}$ liên tục trên tập nào sau đây?
+O: A | $\mathbb{R}$
+O: B | $[-3;1]$
+O: C | $(-\infty;1]$
+O: D | $\mathbb{R}\setminus\{-3;1\}$
+S: Hàm căn liên tục trên tập xác định của nó.
+S: Điều kiện: $-x^2-2x+3\ge0\iff x^2+2x-3\le0\iff(x-1)(x+3)\le0\iff-3\le x\le1$.
+R: Liên tục trên $[-3;1]$. Chọn **B**.
+
+## p1-57 | C
+Q: Cho hàm số $f(x)=\begin{cases}\dfrac{x^2+8x-20}{x-2} & \text{khi } x>2\\ 2ax & \text{khi } x\le2\end{cases}$. Xác định số thực $a$ để hàm số liên tục tại điểm $x=2$.
+O: A | $a=5$
+O: B | $a=1$
+O: C | $a=3$
+O: D | $a=6$
+S: Điều kiện liên tục tại $2$: $\lim\limits_{x\to2^+}f(x)=\lim\limits_{x\to2^-}f(x)=f(2)$.
+S: $\lim\limits_{x\to2^+}\dfrac{x^2+8x-20}{x-2}=\lim\limits_{x\to2^+}\dfrac{(x-2)(x+10)}{x-2}=\lim\limits_{x\to2^+}(x+10)=12$.
+S: $f(2)=\lim\limits_{x\to2^-}2ax=4a$.
+S: $4a=12\iff a=3$.
+R: Chọn **C**.
+
+## p1-58 | A
+Q: Cho hàm số $f(x)=\begin{cases}\dfrac{2x^2+x-3}{4x^2-4x} & \text{khi } x\ne1\\ mx-4 & \text{khi } x=1\end{cases}$. Tìm $m$ để hàm số đã cho liên tục tại điểm $x=1$.
+O: A | $m=\dfrac{21}{4}$
+O: B | $m=\dfrac54$
+O: C | $m=\dfrac{25}{4}$
+O: D | $m=-\dfrac{11}{4}$
+S: $\lim\limits_{x\to1}\dfrac{2x^2+x-3}{4x^2-4x}=\lim\limits_{x\to1}\dfrac{(x-1)(2x+3)}{4x(x-1)}=\lim\limits_{x\to1}\dfrac{2x+3}{4x}=\dfrac54$.
+S: $f(1)=m-4$.
+S: Liên tục tại $1$ ⇔ $m-4=\dfrac54\iff m=\dfrac{21}{4}$.
+R: Chọn **A**.
+
+## p1-59 | C
+Q: Cho hàm số $f(x)=\begin{cases}2x^2+2x+2 & \text{khi } x\ge-5\\ 8x+77 & \text{khi } x\lt -5\end{cases}$. Tìm khẳng định đúng.
+O: A | Hàm số liên tục tại $x=-5$.
+O: B | Hàm số liên tục tại mọi $x\in\mathbb{R}$.
+O: C | Hàm số không liên tục tại $x=-5$.
+O: D | Hàm số không liên tục tại $x=1$.
+S: $f(-5)=\lim\limits_{x\to-5^+}f(x)=2\cdot25-10+2=42$.
+S: $\lim\limits_{x\to-5^-}f(x)=8\cdot(-5)+77=37$.
+S: $42\ne37$ ⇒ không tồn tại $\lim\limits_{x\to-5}f(x)$ ⇒ hàm số không liên tục tại $x=-5$. (Tại $x=1$ hàm là đa thức nên liên tục.)
+R: Chọn **C**.
+
+## p1-60 | B
+Q: Cho hàm số $y=\dfrac{-3x-4}{-3x^2-6x+144}$. Hàm số gián đoạn tại điểm nào sau đây?
+O: A | $x=-3$
+O: B | $x=-8$
+O: C | $x=-7$
+O: D | $x=-6$
+S: Hàm số gián đoạn tại các điểm làm mẫu bằng $0$: $-3x^2-6x+144=0\iff x^2+2x-48=0$.
+S: $\Delta'=1+48=49$ ⇒ $x=-1\pm7$ ⇒ $x=6$ hoặc $x=-8$.
+R: Trong các phương án có $x=-8$. Chọn **B**.
+
+## p2-1 | ĐĐĐĐ
+Q: Cho hàm số $y=4\cos(8x)-4$. Xét tính đúng – sai của các khẳng định sau.
+T: a | Đ | Tập xác định của hàm số là $D=\mathbb{R}$.
+T: b | Đ | Hàm số đã cho là hàm số chẵn.
+T: c | Đ | Tập giá trị của hàm số đã cho là $T=[-8;0]$.
+T: d | Đ | Đồ thị cắt trục tung tại điểm có tung độ bằng $0$.
+S: **a)** Hàm $\cos(8x)$ xác định với mọi $x$ ⇒ $D=\mathbb{R}$. **Đúng.**
+S: **b)** Với mọi $x\in\mathbb{R}$ thì $-x\in\mathbb{R}$ và $y(-x)=4\cos(-8x)-4=4\cos8x-4=y(x)$ ⇒ hàm chẵn. **Đúng.**
+S: **c)** $-1\le\cos8x\le1$ ⇒ $-4\le4\cos8x\le4$ ⇒ $-8\le y\le0$ ⇒ $T=[-8;0]$. **Đúng.**
+S: **d)** Thay $x=0$: $y=4\cos0-4=4-4=0$. **Đúng.**
+R: a) Đ — b) Đ — c) Đ — d) Đ.
+
+## p2-2 | SSĐS
+Q: Một vòng quay trò chơi có bán kính $68\,\text{m}$, trục quay cách mặt đất $69{,}5\,\text{m}$, quay đều mỗi vòng hết 15 phút. Khoảng cách $h$ (m) từ một cabin gắn tại điểm $A$ đến mặt đất được tính bởi: $$h(t)=68\sin\left(\dfrac{2\pi}{15}t-\dfrac{\pi}{2}\right)+69{,}5$$ với $t$ là thời gian quay (phút), $t\ge0$. Xét tính đúng – sai (kết quả làm tròn đến hàng phần mười):
+T: a | S | Hàm số $h(t)$ có chu kì là 20 phút.
+T: b | S | Khi $t=0$, khoảng cách từ cabin đến mặt đất là $2{,}5\,\text{m}$.
+T: c | Đ | Trong vòng quay đầu tiên kể từ $t=0$, cabin ở vị trí cao nhất tại thời điểm $t=7{,}5$ phút.
+T: d | S | Cabin đạt chiều cao $103{,}5\,\text{m}$ lần đầu tiên tại $t=1{,}3$ phút.
+SP: wave
+S: **a)** Hàm $y=a\sin(\omega t+\varphi)+b$ có chu kì $T=\dfrac{2\pi}{\omega}=\dfrac{2\pi}{2\pi/15}=15$ phút (không phải 20). **Sai.**
+S: **b)** $h(0)=68\sin\left(-\dfrac{\pi}{2}\right)+69{,}5=-68+69{,}5=1{,}5\,\text{m}$ (không phải $2{,}5$). **Sai.**
+S: **c)** $h$ lớn nhất khi $\sin\left(\dfrac{2\pi}{15}t-\dfrac{\pi}{2}\right)=1\iff\dfrac{2\pi}{15}t-\dfrac{\pi}{2}=\dfrac{\pi}{2}+k2\pi\iff t=7{,}5+15k$. Vòng đầu ($0\le t\le15$): $t=7{,}5$ phút, $h_{\max}=137{,}5\,\text{m}$. **Đúng.**
+S: **d)** $h=103{,}5\iff68\sin(\dots)=34\iff\sin\left(\dfrac{2\pi}{15}t-\dfrac{\pi}{2}\right)=\dfrac12$.
+SS: Góc bắt đầu từ $-\dfrac{\pi}{2}$ và tăng dần, giá trị đầu tiên có sin bằng $\dfrac12$ là $\dfrac{\pi}{6}$: $\dfrac{2\pi}{15}t=\dfrac{\pi}{2}+\dfrac{\pi}{6}=\dfrac{2\pi}{3}\iff t=5$ phút (không phải $1{,}3$). **Sai.**
+R: a) S — b) S — c) Đ — d) S.
+
+## p2-3 | SĐĐS
+Q: Giá của một cái máy lúc mới mua là $886$ triệu đồng. Cứ sau mỗi năm sử dụng, giá của chiếc máy đó giảm $35$ triệu đồng. Gọi $u_n$ (triệu đồng) là giá của chiếc máy sau năm thứ $n$ sử dụng. Xét tính đúng – sai.
+T: a | S | $u_4=711$.
+T: b | Đ | Dãy số $(u_n)$ là một cấp số cộng có công sai $d=-35$.
+T: c | Đ | Giá chiếc máy sau 6 năm sử dụng nhỏ hơn 693 triệu đồng.
+T: d | S | Sau ít nhất 10 năm thì giá chiếc máy nhỏ hơn một nửa giá trị ban đầu.
+S: Mỗi năm giá giảm đều $35$ triệu ⇒ $u_n=886-35n$ (triệu đồng).
+S: **a)** $u_4=886-35\cdot4=886-140=746\ne711$. **Sai.** (Lưu ý: $711$ là $u_5$.)
+S: **b)** $u_{n+1}-u_n=-35$ không đổi ⇒ cấp số cộng công sai $d=-35$. **Đúng.**
+S: **c)** $u_6=886-210=676\lt 693$. **Đúng.**
+S: **d)** Nửa giá ban đầu: $443$. Cần $886-35n\lt 443\iff35n>443\iff n>12{,}66$ ⇒ cần ít nhất **13** năm. (Sau 10 năm: $u_{10}=536>443$.) **Sai.**
+R: a) S — b) Đ — c) Đ — d) S.
+
+## p2-4 | SĐSS
+Q: Cho cấp số cộng $(u_n)$ có $u_7=-16$ và $u_{17}=-66$. Xét tính đúng – sai của các khẳng định sau:
+T: a | S | $u_1=14,\ d=-4$.
+T: b | Đ | Số $-71$ là số hạng thứ 18 của $(u_n)$.
+T: c | S | Tổng của 37 số hạng đầu tiên của $(u_n)$ bằng $-3071$.
+T: d | S | $u_n=14-5n$.
+S: Lập hệ: $\begin{cases}u_1+6d=-16\\u_1+16d=-66\end{cases}$ ⇒ trừ vế: $10d=-50\iff d=-5$; $u_1=-16-6(-5)=14$.
+S: **a)** $u_1=14$ nhưng $d=-5\ne-4$. **Sai.**
+S: **b)** $u_n=14+(n-1)(-5)=19-5n$. Giải $19-5n=-71\iff n=18$. **Đúng.**
+S: **c)** $S_{37}=\dfrac{37\left[2\cdot14+36\cdot(-5)\right]}{2}=\dfrac{37\cdot(-152)}{2}=-2812\ne-3071$. **Sai.**
+S: **d)** Công thức đúng là $u_n=19-5n$ (thử $n=1$: $14-5=9\ne14$). **Sai.**
+R: a) S — b) Đ — c) S — d) S.
+
+## p2-5 | SSSĐ
+Q: Cho mẫu số liệu ghép nhóm về khoảng tuổi và số người như bảng bên. Xét tính đúng – sai (làm tròn đến hàng phần trăm).
+T: a | S | Độ dài của các nhóm bằng $6$.
+T: b | S | Giá trị $24{,}18$ là một mốt của mẫu số liệu.
+T: c | S | Số trung bình của mẫu số liệu ghép nhóm là $32{,}82$.
+T: d | Đ | Tứ phân vị $Q_1$ của mẫu số liệu là $24{,}25$.
+CHART: [20;25)|[25;30)|[30;35)|[35;40)|[40;45) # 25|16|5|15|24 # 0 # Khoảng tuổi — Số người
+S: Cỡ mẫu $n=25+16+5+15+24=85$.
+S: **a)** Độ dài mỗi nhóm: $25-20=5\ne6$. **Sai.**
+S: **b)** Nhóm chứa mốt $[20;25)$ ($n_m=25$, không có nhóm trước, nhóm sau $16$): $M_o=20+\dfrac{25-0}{(25-0)+(25-16)}\cdot5=20+\dfrac{125}{34}\approx23{,}68\ne24{,}18$. **Sai.**
+S: **c)** Giá trị đại diện: $22{,}5;\ 27{,}5;\ 32{,}5;\ 37{,}5;\ 42{,}5$. $\bar x=\dfrac{25\cdot22{,}5+16\cdot27{,}5+5\cdot32{,}5+15\cdot37{,}5+24\cdot42{,}5}{85}=\dfrac{2747{,}5}{85}\approx32{,}32\ne32{,}82$. **Sai.**
+S: **d)** Vị trí $\dfrac n4=21{,}25$ thuộc nhóm đầu $[20;25)$ (tần số tích lũy $25$): $Q_1=20+\dfrac{21{,}25-0}{25}\cdot5=24{,}25$. **Đúng.**
+R: a) S — b) S — c) S — d) Đ.
+
+## p2-6 | SSSS
+Q: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $I$. Gọi $P,Q$ lần lượt là trung điểm của $SA$ và $SB$. Xét tính đúng – sai của các khẳng định sau.
+T: a | S | $PQ$ cắt mặt phẳng $(ABCD)$.
+T: b | S | $IP\parallel(SAB)$.
+T: c | S | $PQ\parallel(SAD)$.
+T: d | S | Giao tuyến của hai mặt phẳng $(IPQ)$ và $(ABCD)$ là đường thẳng đi qua $I$ và song song với $AC$.
+FIG: pyr
+PT: I=x(A,C,B,D)
+PT: P=mid(S,A)
+PT: Q=mid(S,B)
+PT@4: X=par(I,A,B,0.45)
+PT@4: Y=par(I,A,B,-0.45)
+L@1: P-Q r d
+L@1: A-B b d
+L@2: I-P g d
+L@2: A-C g d
+L@4: X-Y v d
+S: **a)** $PQ$ là đường trung bình của $\Delta SAB$ ⇒ $PQ\parallel AB\subset(ABCD)$ ⇒ $PQ\parallel(ABCD)$, không cắt. **Sai.**
+S: **b)** $P\in SA\subset(SAB)$ nên $IP$ có điểm chung $P$ với $(SAB)$ ⇒ không song song. (Thực ra $IP\parallel SC$, đường trung bình của $\Delta SAC$.) **Sai.**
+S: **c)** $P\in SA\subset(SAD)$ nên $PQ$ cắt $(SAD)$ tại $P$. **Sai.**
+S: **d)** $I$ chung; $PQ\parallel AB$ ⇒ giao tuyến qua $I$ và song song với $AB$ (không phải $AC$). **Sai.**
+R: a) S — b) S — c) S — d) S.
+
+## p2-7 | ĐĐĐS
+Q: Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$ và có diện tích bằng $40\,\text{cm}^2$. Gọi $M,N,P$ lần lượt là trung điểm của $SA,SB,SD$. Xét tính đúng – sai.
+T: a | Đ | $(MNP)\parallel(ABCD)$.
+T: b | Đ | $(OMN)\parallel(SCD)$.
+T: c | Đ | Mặt phẳng $(MNP)$ cắt cạnh $SC$ tại trung điểm của $SC$.
+T: d | S | Diện tích thiết diện của hình chóp cắt bởi mặt phẳng $(MNP)$ bằng $20\,\text{cm}^2$.
+FIG: pyr
+PT: O=x(A,C,B,D)
+PT: M=mid(S,A)
+PT: N=mid(S,B)
+PT: P=mid(S,D)
+PT@3: Q=mid(S,C)
+L@1: M-N r d
+L@1: M-P r d
+L@2: O-M g d
+L@2: O-N g d
+L@3: N-Q r
+L@3: Q-P r
+POLY@4: M,N,Q,P
+S: **a)** $MN\parallel AB$, $MP\parallel AD$ (đường trung bình) ⇒ $(MNP)$ chứa hai đường cắt nhau song song với $(ABCD)$ ⇒ $(MNP)\parallel(ABCD)$. **Đúng.**
+S: **b)** $OM\parallel SC$ (đường trung bình $\Delta SAC$), $ON\parallel SD$ (đường trung bình $\Delta SBD$) ⇒ $(OMN)\parallel(SCD)$. **Đúng.**
+S: **c)** $(MNP)\parallel(ABCD)$ cắt $(SBC)$ theo $NQ\parallel BC$ ⇒ $Q$ là trung điểm $SC$ (đường trung bình). **Đúng.**
+S: **d)** Thiết diện $MNQP$ đồng dạng với $ABCD$ theo tỉ số $\dfrac12$ ⇒ $S_{MNQP}=\left(\dfrac12\right)^2\cdot40=10\,\text{cm}^2\ne20$. **Sai.**
+R: a) Đ — b) Đ — c) Đ — d) S.
+
+## p2-8 | ĐSĐS
+Q: Cho $a,b$ là các số nguyên, $f(x)=\dfrac{ax^2+bx+6}{x-1}$ và $\lim\limits_{x\to1}f(x)=-5$. Xét tính đúng, sai của các khẳng định sau:
+T: a | Đ | $f(0)=-6$.
+T: b | S | $\lim\limits_{x\to2}f(x)=4a+2b-6$.
+T: c | Đ | $b=-a-6$.
+T: d | S | $S=a^2+b^2+a+b=46$.
+S: Mẫu $\to0$ khi $x\to1$ mà giới hạn hữu hạn ⇒ tử phải bằng $0$ tại $x=1$: $a+b+6=0\iff b=-a-6$.
+S: Khi đó $ax^2+bx+6=ax^2-(a+6)x+6=(x-1)(ax-6)$ ⇒ $f(x)=ax-6$ (với $x\ne1$) ⇒ $\lim\limits_{x\to1}f(x)=a-6=-5\iff a=1$, $b=-7$.
+S: **a)** $f(0)=\dfrac{6}{0-1}=-6$. **Đúng.**
+S: **b)** $\lim\limits_{x\to2}f(x)=\dfrac{4a+2b+6}{2-1}=4a+2b+6$ (là $+6$, không phải $-6$). **Sai.**
+S: **c)** Đã chứng minh ở trên: $b=-a-6$. **Đúng.**
+S: **d)** $S=1+49+1-7=44\ne46$. **Sai.**
+R: a) Đ — b) S — c) Đ — d) S.
+
+## p2-9 | ĐĐSĐ
+Q: Cho hàm số $f(x)=\dfrac{x^2-2x-24}{30-5x}$. Xét tính đúng – sai của các khẳng định sau:
+T: a | Đ | $\lim\limits_{x\to1}\dfrac{x^2-2x-24}{30-5x}=-1$.
+T: b | Đ | $\lim\limits_{x\to6}\dfrac{x^2-2x-24}{30-5x}=-2$.
+T: c | S | $\lim\limits_{x\to-\infty}\dfrac{x^2-2x-24}{30-5x}=-\infty$.
+T: d | Đ | Biết $\lim\limits_{x\to0}\left[\dfrac{x^2-2x-24}{30-5x}-a\right]=-\dfrac{14}{5}$. Khi đó $3-5a=-7$.
+S: Phân tích: $x^2-2x-24=(x-6)(x+4)$, $30-5x=-5(x-6)$ ⇒ $f(x)=-\dfrac{x+4}{5}$ với $x\ne6$.
+S: **a)** $\dfrac{1-2-24}{30-5}=\dfrac{-25}{25}=-1$. **Đúng.**
+S: **b)** $\lim\limits_{x\to6}\left(-\dfrac{x+4}{5}\right)=-\dfrac{10}{5}=-2$. **Đúng.**
+S: **c)** $x\to-\infty$ ⇒ $x+4\to-\infty$ ⇒ $-\dfrac{x+4}{5}\to+\infty$. **Sai.**
+S: **d)** $\lim\limits_{x\to0}[f(x)-a]=-\dfrac45-a=-\dfrac{14}{5}\iff a=2$ ⇒ $3-5a=3-10=-7$. **Đúng.**
+R: a) Đ — b) Đ — c) S — d) Đ.
+
+## p2-10 | SSSĐ
+Q: Cho hàm số $y=f(x)=\begin{cases}\dfrac{x^2-900}{x-30} & \text{khi } x\ne30\\ 3m+57 & \text{khi } x=30\end{cases}$ ($m$ là tham số). Xét tính đúng sai của các khẳng định sau:
+T: a | S | Tập xác định của hàm số là $D=\mathbb{R}\setminus\{30\}$.
+T: b | S | $\lim\limits_{x\to30}f(x)=30$.
+T: c | S | Hàm số không liên tục tại $x=31$ với mọi $m$.
+T: d | Đ | Hàm số liên tục trên $\mathbb{R}$ khi $m=1$.
+S: **a)** Tại $x=30$ hàm vẫn được cho giá trị $3m+57$ ⇒ $D=\mathbb{R}$. **Sai.**
+S: **b)** $\lim\limits_{x\to30}\dfrac{(x-30)(x+30)}{x-30}=\lim\limits_{x\to30}(x+30)=60\ne30$. **Sai.**
+S: **c)** Gần $x=31$, $f(x)=x+30$ là đa thức ⇒ liên tục tại $31$ với mọi $m$. **Sai.**
+S: **d)** Hàm liên tục trên $\mathbb{R}$ ⇔ liên tục tại $30$ ⇔ $3m+57=60\iff m=1$. **Đúng.**
+R: a) S — b) S — c) S — d) Đ.
+
+## p3-1 | 11,8
+Q: Hãng taxi Xanh đưa ra giá cước $T(x)$ (đồng) khi đi quãng đường $x$ (km): $$T(x)=\begin{cases}10000 & \text{khi } 0\lt x\le1\\ a+(x-1)\cdot12000 & \text{khi } 1\lt x\le10\\ b+(x-10)\cdot10000 & \text{khi } x>10\end{cases}$$ Biết tiền cước là hàm liên tục, khi đó $\dfrac ba$ bằng bao nhiêu? (làm tròn đến hàng phần mười)
+S: **Liên tục tại $x=1$:** $T(1)=10000$; $\lim\limits_{x\to1^+}T(x)=a+0=a$ ⇒ $a=10000$.
+S: **Liên tục tại $x=10$:** $T(10)=a+9\cdot12000=10000+108000=118000$; $\lim\limits_{x\to10^+}T(x)=b$ ⇒ $b=118000$.
+S: $\dfrac ba=\dfrac{118000}{10000}=11{,}8$.
+R: Đáp số: **11,8**.
+
+## p3-2 | 215
+Q: Khi nung nóng một vật, nhiệt độ được điều khiển tăng từ $15^\circ C$, mỗi phút tăng $3^\circ C$ trong 40 phút, sau đó giảm mỗi phút $2^\circ C$ trong 10 phút. Hàm số biểu thị nhiệt độ: $$T(t)=\begin{cases}15+3t & \text{khi } 0\le t\le40\\ a-2t & \text{khi } 40\lt t\le50\end{cases}$$ Biết $T(t)$ liên tục trên tập xác định. Tìm $a$.
+S: Hai biểu thức đều là đa thức nên chỉ cần xét tại $t=40$.
+S: $T(40)=15+3\cdot40=135$; $\lim\limits_{t\to40^+}T(t)=a-80$.
+S: Liên tục ⇔ $a-80=135\iff a=215$.
+R: Đáp số: **215**.
+
+## p3-3 | 2
+Q: Cho hàm số $f(x)=\begin{cases}\dfrac{x+1-\sqrt{2x+2}}{x-1} & \text{khi } x>1\\ \dfrac{m+2}{8} & \text{khi } x\le1\end{cases}$. Tìm giá trị của tham số $m$ để hàm số liên tục tại $x=1$.
+S: $f(1)=\lim\limits_{x\to1^-}f(x)=\dfrac{m+2}{8}$.
+S: Nhân liên hợp: $\dfrac{x+1-\sqrt{2x+2}}{x-1}=\dfrac{(x+1)^2-(2x+2)}{(x-1)\left(x+1+\sqrt{2x+2}\right)}=\dfrac{x^2-1}{(x-1)\left(x+1+\sqrt{2x+2}\right)}=\dfrac{x+1}{x+1+\sqrt{2x+2}}$.
+S: $\lim\limits_{x\to1^+}f(x)=\dfrac{2}{2+\sqrt4}=\dfrac24=\dfrac12$.
+S: Liên tục ⇔ $\dfrac{m+2}{8}=\dfrac12\iff m+2=4\iff m=2$.
+R: Đáp số: **2**.
+
+## p3-4 | 2
+Q: Biết rằng $\lim\limits_{x\to-\infty}\left(\sqrt{5x^2-2x}+x\sqrt5\right)=a\sqrt5+b$ với $a,b\in\mathbb{Q}$. Tính $S=10a+b$.
+S: Dạng $\infty-\infty$ ⇒ nhân liên hợp: $\sqrt{5x^2-2x}+x\sqrt5=\dfrac{5x^2-2x-5x^2}{\sqrt{5x^2-2x}-x\sqrt5}=\dfrac{-2x}{\sqrt{5x^2-2x}-x\sqrt5}$.
+S: Khi $x\to-\infty$ thì $x\lt 0$ nên $\sqrt{x^2}=|x|=-x$: $\sqrt{5x^2-2x}=-x\sqrt{5-\frac2x}$.
+S: $=\dfrac{-2x}{-x\sqrt{5-\frac2x}-x\sqrt5}=\dfrac{-2x}{-x\left(\sqrt{5-\frac2x}+\sqrt5\right)}=\dfrac{2}{\sqrt{5-\frac2x}+\sqrt5}\to\dfrac{2}{2\sqrt5}=\dfrac{1}{\sqrt5}=\dfrac{\sqrt5}{5}$.
+S: So sánh $\dfrac15\sqrt5+0=a\sqrt5+b$ ⇒ $a=\dfrac15,\ b=0$.
+S: $S=10\cdot\dfrac15+0=2$.
+R: Đáp số: **2**.
+
+## p3-5 | -0,5
+Q: Tính $\lim\dfrac{1+2+3+\ldots+n}{4+2+0+\ldots+(6-2n)}$ (kết quả làm tròn đến hàng phần mười).
+S: **Tử:** $1+2+\ldots+n=\dfrac{n(n+1)}{2}$.
+S: **Mẫu:** $4,2,0,\ldots,(6-2n)$ là cấp số cộng $n$ số hạng, $u_1=4$, $d=-2$: tổng $=\dfrac{n\left[4+(6-2n)\right]}{2}=n(5-n)$.
+S: Tỉ số: $\dfrac{\frac{n(n+1)}{2}}{n(5-n)}=\dfrac{n+1}{2(5-n)}=\dfrac{1+\frac1n}{2\left(\frac5n-1\right)}$.
+S: Khi $n\to+\infty$: $\dfrac{1}{2\cdot(-1)}=-\dfrac12=-0{,}5$.
+R: Đáp số: **−0,5**.
+
+## p3-6 | 5,3
+Q: Cho hình vuông $C_1$ có cạnh bằng $\sqrt2$. Người ta chia mỗi cạnh thành 4 phần bằng nhau và nối các điểm chia để tạo hình vuông $C_2$. Tiếp tục quá trình này, tính tổng diện tích của các hình vuông (kết quả làm tròn đến hàng phần mười).
+SP: spiral
+S: Gọi cạnh hình vuông $C_k$ là $a$. Mỗi đỉnh của $C_{k+1}$ chia cạnh thành hai đoạn $\dfrac a4$ và $\dfrac{3a}{4}$ ⇒ cạnh của $C_{k+1}$ là cạnh huyền của tam giác vuông có hai cạnh góc vuông $\dfrac a4,\ \dfrac{3a}4$.
+S: $a_{k+1}=\sqrt{\left(\dfrac a4\right)^2+\left(\dfrac{3a}{4}\right)^2}=\dfrac{a\sqrt{10}}{4}$ ⇒ tỉ số diện tích $q=\left(\dfrac{\sqrt{10}}{4}\right)^2=\dfrac{10}{16}=\dfrac58$.
+S: Diện tích các hình vuông lập thành cấp số nhân lùi vô hạn: $S_1=(\sqrt2)^2=2$, $q=\dfrac58$.
+S: Tổng: $S=\dfrac{S_1}{1-q}=\dfrac{2}{1-\frac58}=\dfrac{2}{\frac38}=\dfrac{16}{3}\approx5{,}33$.
+R: Đáp số: **5,3**.
+
+## p3-7 | 2,12
+Q: Cho tứ diện $ABCD$ có $AB=2$, $CD=6$ và góc giữa hai đường thẳng $AB, CD$ bằng $45^\circ$. Điểm $E$ di động trên cạnh $AC$. Mặt phẳng $(\alpha)$ qua $E$, song song với $AB$ và $CD$ cắt tứ diện theo một thiết diện. Tính diện tích lớn nhất của thiết diện (làm tròn đến hàng phần trăm).
+FIG: tABCD
+VAR: x|0.4|0.05|0.95|Kéo để di chuyển $E$: $x=\dfrac{AE}{AC}$
+PT: E=at(A,C,x)
+PT@1: F=at(B,C,x)
+PT@1: H=at(A,D,x)
+PT@2: G=at(D,B,1-x)
+READ: '$x\\approx'+x.toFixed(2).replace('.','{,}')+'\\Rightarrow S(x)=6\\sqrt2\\,x(1-x)\\approx'+(6*Math.SQRT2*x*(1-x)).toFixed(2).replace('.','{,}')+'$'+(Math.abs(x-0.5)<0.015?' — <b>lớn nhất!</b>':'')
+L@1: E-F r
+L@1: E-H r
+L@2: F-G r d
+L@2: G-H r d
+POLY@3: E,F,G,H
+S: Đặt $\dfrac{AE}{AC}=x\ (0\lt x\lt 1)$. Trong $(ABC)$ kẻ $EF\parallel AB$ ($F\in BC$); trong $(ACD)$ kẻ $EH\parallel CD$ ($H\in AD$).
+S: Trong $(ABD)$ kẻ $HG\parallel AB$ ($G\in BD$). Thiết diện $EFGH$ có $EF\parallel HG\parallel AB$, $EH\parallel FG\parallel CD$ ⇒ là **hình bình hành**.
+S: Theo Ta-lét: $EF=AB\cdot\dfrac{CE}{CA}=2(1-x)$; $EH=CD\cdot\dfrac{AE}{AC}=6x$. Góc giữa $EF, EH$ bằng góc giữa $AB, CD$ là $45^\circ$.
+S: $S_{EFGH}=EF\cdot EH\cdot\sin45^\circ=2(1-x)\cdot6x\cdot\dfrac{\sqrt2}{2}=6\sqrt2\,x(1-x)$.
+S: Bất đẳng thức Cô-si: $x(1-x)\le\left(\dfrac{x+1-x}{2}\right)^2=\dfrac14$, dấu bằng khi $x=\dfrac12$ ($E$ là trung điểm $AC$).
+S: $S_{\max}=6\sqrt2\cdot\dfrac14=\dfrac{3\sqrt2}{2}\approx2{,}12$.
+R: Đáp số: **2,12**.
+
+## p3-8 | 0,8
+Q: Cho hình chóp $S.ABCD$ có đáy là hình thoi. Gọi $M$ là điểm thuộc cạnh $AD$ sao cho $AM=4MD$. Mặt phẳng $(\alpha)$ qua $M$ và song song với các đường thẳng $SA$ và $BD$. Mặt phẳng $(\alpha)$ cắt $SB$ tại điểm $N$. Tính tỉ số $T=\dfrac{SN}{SB}$ (làm tròn đến hàng phần mười).
+FIG: pyr
+PT: M=at(A,D,0.8)
+PT@1: P=at(A,B,0.8)
+PT@2: N=at(S,B,0.8)
+L@1: B-D b d
+L@1: M-P r d
+L@2: S-A g d
+L@2: P-N r d
+S: $AM=4MD$ ⇒ $\dfrac{AM}{AD}=\dfrac45$.
+S: **Trong mặt đáy:** $(\alpha)\parallel BD$ ⇒ qua $M$ kẻ $MP\parallel BD$ ($P\in AB$). Ta-lét trong $\Delta ABD$: $\dfrac{AP}{AB}=\dfrac{AM}{AD}=\dfrac45$ ⇒ $\dfrac{BP}{BA}=\dfrac15$.
+S: **Trong $(SAB)$:** $(\alpha)\parallel SA$ ⇒ qua $P$ kẻ $PN\parallel SA$ ($N\in SB$). Ta-lét trong $\Delta BAS$: $\dfrac{BN}{BS}=\dfrac{BP}{BA}=\dfrac15$.
+S: Suy ra $\dfrac{SN}{SB}=1-\dfrac15=\dfrac45=0{,}8$.
+S: **Lưu ý:** File lời giải gốc (Mã đề 001) ghi đáp án $0{,}2$ vì viết nhầm $\dfrac{AM}{AD}=\dfrac15$. Theo giả thiết $AM=4MD$ nên $\dfrac{AM}{AD}=\dfrac45$, do đó đáp số đúng là $0{,}8$.
+R: Đáp số: **0,8**.
+
+## p3-9 | 253
+Q: Một gia đình mua một chiếc ô tô giá $750$ triệu đồng. Trung bình sau mỗi năm sử dụng, giá trị còn lại của ô tô giảm đi $7\%$ (so với năm trước đó). Sau 15 năm, giá trị của ô tô ước tính còn bao nhiêu triệu đồng? (làm tròn đến hàng đơn vị)
+S: Giảm $7\%$ mỗi năm ⇒ giá trị năm sau bằng $100\%-7\%=93\%=0{,}93$ lần năm trước.
+S: Giá trị sau $n$ năm lập thành cấp số nhân: $P_n=750\cdot0{,}93^n$.
+S: $P_{15}=750\cdot0{,}93^{15}\approx750\cdot0{,}3367\approx252{,}5$ (triệu đồng).
+R: Đáp số: **253** triệu đồng (≈ 252,53 làm tròn).
+
+## p3-10 | 8
+Q: Tìm số nghiệm của phương trình $\cos2x=-\cos\dfrac{\pi}{6}$ trong khoảng $(-2\pi;2\pi)$.
+SP: circle|-285,-255,-105,-75,75,105,255,285|x=\pm\dfrac{5\pi}{12}+k\pi
+S: $-\cos\dfrac{\pi}{6}=\cos\left(\pi-\dfrac{\pi}{6}\right)=\cos\dfrac{5\pi}{6}$ ⇒ phương trình $\cos2x=\cos\dfrac{5\pi}{6}$.
+S: $\iff2x=\pm\dfrac{5\pi}{6}+k2\pi\iff x=\pm\dfrac{5\pi}{12}+k\pi,\ k\in\mathbb{Z}$.
+S: **Họ 1:** $x=\dfrac{5\pi}{12}+k\pi\in(-2\pi;2\pi)\iff-\dfrac{29}{12}\lt k\lt \dfrac{19}{12}\iff k\in\{-2;-1;0;1\}$: **4 nghiệm** $-\dfrac{19\pi}{12},-\dfrac{7\pi}{12},\dfrac{5\pi}{12},\dfrac{17\pi}{12}$.
+S: **Họ 2:** $x=-\dfrac{5\pi}{12}+k\pi\in(-2\pi;2\pi)\iff-\dfrac{19}{12}\lt k\lt \dfrac{29}{12}\iff k\in\{-1;0;1;2\}$: **4 nghiệm** $-\dfrac{17\pi}{12},-\dfrac{5\pi}{12},\dfrac{7\pi}{12},\dfrac{19\pi}{12}$.
+S: Hai họ không trùng nhau ⇒ tổng cộng $4+4=8$ nghiệm. (Trên hình: 4 điểm biểu diễn, mỗi điểm đi qua 2 lần vì khoảng dài 2 vòng.)
+R: Đáp số: **8** nghiệm.
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const items=[];let cur=null;
+for(const raw of document.getElementById('data').textContent.split('\n')){
+  const l=raw.trim();if(!l)continue;
+  if(l.startsWith('## ')){const [id,ans]=l.slice(3).split('|').map(s=>s.trim());cur={id,ans,part:+id[1],num:+id.split('-')[1],q:[],o:[],s:[],t:[],pts:[],lines:[],polys:[],vars:[],reads:[]};items.push(cur);continue}
+  const m=l.match(/^([A-Z]+)(@\d+)?:\s?(.*)$/);if(!m||!cur)continue;
+  const k=m[1],n=m[2]?+m[2].slice(1):0,v=m[3];
+  if(k==='Q')cur.q.push(v);
+  else if(k==='O'){const i=v.indexOf('|');cur.o.push([v.slice(0,i).trim(),v.slice(i+1).trim()])}
+  else if(k==='T'){const p=v.split(' | ');cur.t.push({k:p[0],a:p[1],x:p.slice(2).join(' | ')})}
+  else if(k==='S')cur.s.push({x:v});
+  else if(k==='SS')cur.s[cur.s.length-1].x+='<br>'+v;
+  else if(k==='R')cur.s.push({x:v,r:1});
+  else if(k==='FIG')cur.fig=v;
+  else if(k==='PT')cur.pts.push({n,v});
+  else if(k==='L')cur.lines.push({n,v});
+  else if(k==='POLY')cur.polys.push({n,v});
+  else if(k==='CHART')cur.chart=v;
+  else if(k==='SP')cur.sp=v;
+  else if(k==='VAR'){const p=v.split('|').map(s=>s.trim());cur.vars.push({n:p[0],v:+p[1],a:+p[2],b:+p[3],lab:p[4]})}
+  else if(k==='READ')cur.reads.push(v);
+}
+const md=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- khối hình học 3D ---------- */
+const F=s=>s.split(',').map(f=>f.trim().split(' '));
+const B3={
+ pyr:{P:{A:[0,3,0],B:[4.2,3,0],C:[3.4,0,0],D:[-0.8,0,0],S:[0.6,2.2,3.8]},F:F('A B C D,S A B,S B C,S C D,S D A')},
+ tSACD:{P:{A:[0,2.2,0],D:[4.4,2.2,0],C:[1.9,0,0],S:[1.9,1.4,3.6]},F:F('A C D,S A C,S C D,S D A')},
+ tSABC:{P:{A:[0,2.2,0],C:[4.4,2.2,0],B:[1.9,0,0],S:[1.9,1.4,3.6]},F:F('A B C,S A B,S B C,S C A')},
+ tABCD:{P:{B:[0,2.2,0],D:[4.4,2.2,0],C:[1.9,0,0],A:[1.9,1.4,3.6]},F:F('B C D,A B C,A C D,A D B')},
+ pBCDE:{P:{B:[0,2.6,0],C:[4.4,2.6,0],D:[3.6,0,0],E:[0.8,0,0],S:[2.2,1.6,3.6]},F:F('B C D E,S B C,S C D,S D E,S E B')},
+ pOABC:{P:{A:[0,2.2,0],C:[4.4,2.2,0],B:[1.9,0,0],O:[1.9,1.4,3.6]},F:F('A B C,O A B,O B C,O C A')},
+ cube:{P:{A:[0,2.4,0],B:[0,0,0],C:[2.4,0,0],D:[2.4,2.4,0],"A'":[0,2.4,2.4],"B'":[0,0,2.4],"C'":[2.4,0,2.4],"D'":[2.4,2.4,2.4]},F:F("A B C D,A' B' C' D',A B B' A',B C C' B',C D D' C',D A A' D'")},
+ trapAD:{P:{A:[0,3,0],D:[5,3,0],B:[1.3,0,0],C:[3.6,0,0],S:[2.2,2.2,3.8]},F:F('A B C D,S A B,S B C,S C D,S D A')},
+ pDABC:{P:{D:[0,3,0],A:[4,3,0],B:[3.2,0,0],C:[-0.8,0,0],S:[0.5,2.4,3.8]},F:F('D A B C,S D A,S A B,S B C,S C D')},
+ trapAB:{P:{A:[0,3,0],B:[5,3,0],C:[3.6,0,0],D:[1.4,0,0],S:[2.4,2,3.8]},F:F('A B C D,S A B,S B C,S C D,S D A')},
+ prism:{P:{A:[0,2.2,0],C:[4.2,2.2,0],B:[1.8,0,0],"A'":[1.3,2.6,3.4],"B'":[3.1,0.4,3.4],"C'":[5.5,2.6,3.4]},F:F("A B C,A' B' C',A B B' A',B C C' B',C A A' C'")}
+};
+const COL={r:'#ff5a1f',b:'#2563eb',g:'#e09a00',v:'#8b3fd9'};
+const TCOL={r:'red!80!orange',b:'blue',g:'orange!90!black',v:'violet'};
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const lerp=(p,q,t)=>add(p,mul(sub(q,p),t));
+function inter(p,q,r,s){const u=sub(q,p),v=sub(s,r),w=sub(p,r),a=dot(u,u),b=dot(u,v),c=dot(v,v),d=dot(u,w),e=dot(v,w),den=a*c-b*b;const t=(b*e-c*d)/den;return add(p,mul(u,t))}
+function pts3(it,vars){const P={...B3[it.fig].P},when={};for(const n in P)when[n]=0;
+ const num=a=>a in vars?vars[a]:a.startsWith('1-')&&a.slice(2) in vars?1-vars[a.slice(2)]:+a;
+ for(const p of it.pts){const i=p.v.indexOf('='),n=p.v.slice(0,i).trim(),e=p.v.slice(i+1).trim();const m=e.match(/^(\w+)\((.*)\)$/);const a=m[2].split(',').map(s=>s.trim()),g=s=>P[s];let r;
+  if(m[1]==='mid')r=lerp(g(a[0]),g(a[1]),.5);else if(m[1]==='at')r=lerp(g(a[0]),g(a[1]),num(a[2]));
+  else if(m[1]==='cen')r=mul(add(add(g(a[0]),g(a[1])),g(a[2])),1/3);else if(m[1]==='x')r=inter(...a.map(g));
+  else if(m[1]==='par')r=add(g(a[0]),mul(sub(g(a[2]),g(a[1])),num(a[3])));
+  P[n]=r;when[n]=p.n}
+ return{P,when}}
+const st3={};
+function view(it){return st3[it.id]||(st3[it.id]={yaw:-0.42,pitch:0.36,vars:Object.fromEntries(it.vars.map(v=>[v.n,v.v]))})}
+function proj(p,V){const c=Math.cos(V.yaw),s=Math.sin(V.yaw),cp=Math.cos(V.pitch),sp=Math.sin(V.pitch);const x1=p[0]*c-p[1]*s,y1=p[0]*s+p[1]*c;return[x1*60,-(p[2]*cp+y1*sp)*60,y1*cp-p[2]*sp]}
+function geoData(it,k){const V=view(it),b=B3[it.fig],{P,when}=pts3(it,V.vars);
+ const all=Object.values(P),cen3=mul(Object.keys(b.P).reduce((s,n)=>add(s,P[n]),[0,0,0]),1/Object.keys(b.P).length);
+ const front=b.F.map(f=>{const p=f.map(n=>P[n]);let nv=crs(sub(p[1],p[0]),sub(p[2],p[0]));const fc=mul(p.reduce((s,x)=>add(s,x),[0,0,0]),1/p.length);if(dot(nv,sub(fc,cen3))<0)nv=mul(nv,-1);const d=proj(nv,V);return (d[2]-proj([0,0,0],V)[2])<0});
+ const edges={};b.F.forEach((f,i)=>f.forEach((n,j)=>{const m=f[(j+1)%f.length],key=[n,m].sort().join('|');edges[key]=edges[key]||{a:n,b:m,vis:false};if(front[i])edges[key].vis=true}));
+ const S={};for(const n in P)S[n]=proj(P[n],V);
+ const c2=proj(cen3,V);let R=0;for(const p of all)R=Math.max(R,Math.hypot(...sub(p,cen3)));R=R*60;
+ return{P,S,when,edges:Object.values(edges),c2,R,base:Object.keys(b.P)}}
+function lab(n){return n.replace(/(\d+)$/,'<tspan baseline-shift="sub" font-size="15">$1</tspan>')}
+function geoSVG(it,k){const g=geoData(it,k),pad=40,{S}=g;
+ const vb=[g.c2[0]-g.R-pad,g.c2[1]-g.R-pad,2*g.R+2*pad,2*g.R+2*pad];
+ let o=`<svg viewBox="${vb.map(x=>x.toFixed(1)).join(' ')}" class="geo" role="img" aria-label="Hình vẽ – kéo để xoay">`;
+ for(const pg of it.polys)if(pg.n<=k){o+=`<polygon points="${pg.v.split(',').map(n=>S[n.trim()].slice(0,2).join(',')).join(' ')}" fill="#ff5a1f" fill-opacity=".2"/>`}
+ const seg=(a,c,col,dash,w,cls)=>`<line class="${cls||''}" x1="${S[a][0].toFixed(1)}" y1="${S[a][1].toFixed(1)}" x2="${S[c][0].toFixed(1)}" y2="${S[c][1].toFixed(1)}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="8 7"':''} stroke-linecap="round"/>`;
+ for(const e of g.edges)o+=seg(e.a,e.b,'#10203a',!e.vis,e.vis?2.8:2);
+ for(const l of it.lines){if(l.n>k)continue;const p=l.v.split(/\s+/),[a,c]=p[0].split('-');o+=seg(a,c,COL[p[1]]||COL.r,p[2]==='d',l.n===k&&k>0?5:3.6,l.n===k&&k>0&&p[2]!=='d'?'draw':'')}
+ for(const n in S){if(g.when[n]>k||/^[XY]$/.test(n))continue;const[x,y]=S[n];let dx=x-g.c2[0],dy=y-g.c2[1];const L=Math.hypot(dx,dy)||1;dx=dx/L*22;dy=dy/L*22;const isB=g.base.includes(n),col=isB?'#10203a':'#ff5a1f';
+  o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isB?4:5.5}" fill="${col}"/><text x="${(x+dx).toFixed(1)}" y="${(y+dy+8).toFixed(1)}" text-anchor="middle" font-size="24" font-style="italic" font-family="Times New Roman,serif" font-weight="700" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="4">${lab(n)}</text>`}
+ return o+'</svg>'}
+const tz=n=>n.replace(/'/g,'p');
+const tzl=n=>n.replace(/(\d+)$/,'_{$1}');
+function anchor(dx,dy){const a=Math.atan2(-dy,dx)*180/Math.PI;const A=['right','above right','above','above left','left','below left','below','below right'];return A[((Math.round(a/45)%8)+8)%8]}
+function geoTikz(it,k){const g=geoData(it,k),{S}=g,f=v=>(v/60).toFixed(2);let o='\\begin{tikzpicture}[line join=round,line cap=round,font=\\small]\n';
+ for(const n in S){if(g.when[n]>k)continue;o+=`\\coordinate (${tz(n)}) at (${f(S[n][0])},${f(-S[n][1])});\n`}
+ for(const pg of it.polys)if(pg.n<=k)o+=`\\fill[orange!25] ${pg.v.split(',').map(n=>'('+tz(n.trim())+')').join('--')}--cycle;\n`;
+ for(const e of g.edges)o+=`\\draw${e.vis?'':'[dashed]'} (${tz(e.a)})--(${tz(e.b)});\n`;
+ for(const l of it.lines){if(l.n>k)continue;const p=l.v.split(/\s+/),[a,c]=p[0].split('-');o+=`\\draw[${TCOL[p[1]]||'red'},thick${p[2]==='d'?',dashed':''}] (${tz(a)})--(${tz(c)});\n`}
+ for(const n in S){if(g.when[n]>k||/^[XY]$/.test(n))continue;const dx=S[n][0]-g.c2[0],dy=S[n][1]-g.c2[1];o+=`\\fill (${tz(n)}) circle (1.3pt) node[${anchor(dx,dy)}]{$${tzl(n)}$};\n`}
+ return o+'\\end{tikzpicture}'}
+
+/* ---------- đường tròn lượng giác ---------- */
+function cirParse(it){const[,ang,ttl]=it.sp.split('|');return{A:ang.split(',').map(Number),ttl:ttl||''}}
+function cirSVG(it){const V=view(it),{A}=cirParse(it),i=V.ci??(V.ci=Math.min(1,A.length-1)),c=170,R=120;
+ let o=`<svg viewBox="0 0 340 340" role="img" aria-label="Đường tròn lượng giác"><circle cx="${c}" cy="${c}" r="${R}" fill="#f2f7ff" stroke="#10203a" stroke-width="2.5"/><line x1="20" y1="${c}" x2="325" y2="${c}" stroke="#5a6a85" stroke-width="1.5"/><line x1="${c}" y1="325" x2="${c}" y2="15" stroke="#5a6a85" stroke-width="1.5"/><text x="300" y="${c-10}" font-size="17" fill="#5a6a85">cos</text><text x="${c+8}" y="28" font-size="17" fill="#5a6a85">sin</text><circle cx="${c+R}" cy="${c}" r="5" fill="#2563eb"/><text x="${c+R+8}" y="${c+22}" font-size="18" font-weight="700" fill="#2563eb">A</text>`;
+ const set=new Set(A.map(a=>((a%360)+360)%360));for(const a of set){const r=a*Math.PI/180;o+=`<circle cx="${c+R*Math.cos(r)}" cy="${c-R*Math.sin(r)}" r="8" fill="#ff5a1f" fill-opacity=".35"/>`}
+ const T=A[i],tr=T*Math.PI/180,steps=Math.max(24,Math.ceil(Math.abs(T)/4));let d='';
+ for(let j=0;j<=steps;j++){const t=tr*j/steps,rr=34+Math.abs(t)/(2*Math.PI)*16;d+=(j?'L':'M')+(c+rr*Math.cos(t)).toFixed(1)+','+(c-rr*Math.sin(t)).toFixed(1)}
+ const ex=c+R*Math.cos(tr),ey=c-R*Math.sin(tr);
+ o+=`<path d="${d}" fill="none" stroke="#e09a00" stroke-width="3.5"/><line x1="${c}" y1="${c}" x2="${ex}" y2="${ey}" stroke="#ff5a1f" stroke-width="3.5"/><circle cx="${ex}" cy="${ey}" r="9" fill="#ff5a1f" stroke="#fff" stroke-width="3"/><text x="${ex+(ex>c?14:-14)}" y="${ey-14}" font-size="22" font-weight="800" fill="#ff5a1f" text-anchor="${ex>c?'start':'end'}">M</text>`;
+ return o+'</svg>'}
+function cirRead(it){const V=view(it),{A,ttl}=cirParse(it),T=A[V.ci],turns=Math.floor(T/360);const rad=x=>{const q=x/180;const fr=(n,d)=>{const g=(a,b)=>b?g(b,a%b):a;const G=g(Math.abs(n),d);return[n/G,d/G]};const[n,d]=fr(Math.round(q*60),60);return d===1?(n===1?'\\pi':n===-1?'-\\pi':n+'\\pi'):(n<0?'-':'')+'\\dfrac{'+(Math.abs(n)===1?'':Math.abs(n))+'\\pi}{'+d+'}'};
+ return `${ttl?`$${ttl}$ · `:''}Đang xem: $${rad(T)}$ $(=${T}^\\circ)$ — quay ${Math.abs(turns)>=1||T<0?`${T<0?'ngược chiều, ':''}hơn ${Math.floor(Math.abs(T)/360)} vòng`:'chưa hết 1 vòng'}, điểm cuối $M$ ${new Set(A.map(a=>((a%360)+360)%360)).size===1?'luôn trùng một vị trí':'là một trong các điểm tô mờ'}.`}
+function cirTikz(it){const V=view(it),{A}=cirParse(it),T=A[V.ci];const set=[...new Set(A.map(a=>((a%360)+360)%360))];
+ return `\\begin{tikzpicture}[scale=2,font=\\small]\n\\draw[->] (-1.3,0)--(1.4,0) node[below]{$\\cos$};\n\\draw[->] (0,-1.3)--(0,1.4) node[left]{$\\sin$};\n\\draw[thick] (0,0) circle (1);\n\\fill[blue] (1,0) circle (1pt) node[below right]{$A$};\n${set.map(a=>`\\fill[red!80!orange] (${a}:1) circle (1.4pt);`).join('\n')}\n\\draw[orange!90!black,thick,->] (0.3,0) arc (0:${T}:0.3);\n\\draw[red!80!orange,thick] (0,0)--(${T}:1) node[${anchor(Math.cos(T*Math.PI/180),-Math.sin(T*Math.PI/180))}]{$M$};\n\\end{tikzpicture}`}
+
+/* ---------- vòng quay h(t) ---------- */
+const hf=t=>68*Math.sin(2*Math.PI*t/15-Math.PI/2)+69.5;
+function waveSVG(it){const V=view(it),t=V.t??(V.t=0),W=630,H=330,X=x=>290+x/30*320,Y=h=>300-h/140*270;let d='';for(let x=0;x<=30.01;x+=.25)d+=(x?'L':'M')+X(x).toFixed(1)+','+Y(hf(x)).toFixed(1);
+ const wc=[140,Y(69.5)],wr=68/140*270,th=2*Math.PI*t/15-Math.PI/2,cx=wc[0]+wr*Math.cos(th),cy=Y(hf(t));
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vòng quay và đồ thị h(t)"><line x1="5" y1="300" x2="625" y2="300" stroke="#5a6a85" stroke-width="2"/>`;
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;o+=`<line x1="${wc[0]}" y1="${wc[1]}" x2="${wc[0]+wr*Math.cos(a)}" y2="${wc[1]-wr*Math.sin(a)}" stroke="#cfe0f5" stroke-width="2"/>`}
+ o+=`<circle cx="${wc[0]}" cy="${wc[1]}" r="${wr}" fill="none" stroke="#2563eb" stroke-width="3"/><line x1="${wc[0]-30}" y1="300" x2="${wc[0]}" y2="${wc[1]}" stroke="#10203a" stroke-width="3"/><line x1="${wc[0]+30}" y1="300" x2="${wc[0]}" y2="${wc[1]}" stroke="#10203a" stroke-width="3"/>`;
+ o+=`<line x1="${cx}" y1="${cy}" x2="${X(t)}" y2="${cy}" stroke="#e09a00" stroke-dasharray="5 5" stroke-width="2"/><rect x="${cx-11}" y="${cy-9}" width="22" height="18" rx="5" fill="#ff5a1f"/>`;
+ o+=`<line x1="290" y1="300" x2="290" y2="20" stroke="#5a6a85" stroke-width="1.5"/><line x1="290" y1="${Y(103.5)}" x2="615" y2="${Y(103.5)}" stroke="#e09a00" stroke-dasharray="6 5"/><text x="296" y="${Y(103.5)-6}" font-size="15" fill="#c07d00" font-weight="700">103,5 m</text>`;
+ for(const v of[0,7.5,15,30])o+=`<text x="${X(v)}" y="322" font-size="15" text-anchor="middle" fill="#5a6a85">${String(v).replace('.',',')}</text>`;
+ o+=`<path d="${d}" fill="none" stroke="#2563eb" stroke-width="3.5"/><circle cx="${X(t)}" cy="${cy}" r="8" fill="#ff5a1f" stroke="#fff" stroke-width="3"/><text x="620" y="292" font-size="15" text-anchor="end" fill="#5a6a85">t (phút)</text>`;
+ return o+'</svg>'}
+function waveRead(it){const t=view(it).t;return `$t=${t.toFixed(1).replace('.','{,}')}$ phút $\\Rightarrow h(t)\\approx ${hf(t).toFixed(1).replace('.','{,}')}\\,\\text{m}$`}
+function waveTikz(){return `\\begin{tikzpicture}[xscale=0.3,yscale=0.03,font=\\small]\n\\draw[->] (0,0)--(32,0) node[below]{$t$};\n\\draw[->] (0,0)--(0,150) node[left]{$h$};\n\\draw[dashed,orange] (0,103.5)--(30,103.5) node[right]{$103{,}5$};\n\\draw[blue,thick,domain=0:30,samples=200,smooth] plot (\\x,{68*sin(deg(2*pi*\\x/15-pi/2))+69.5});\n\\foreach \\t in {0,7.5,15,30} \\draw (\\t,0) node[below]{\\t};\n\\fill[red] (5,103.5) circle (6pt) (7.5,137.5) circle (6pt);\n\\end{tikzpicture}`}
+
+/* ---------- hình vuông lồng nhau ---------- */
+function sqs(n){let q=[[30,30],[310,30],[310,310],[30,310]];const L=[];for(let i=0;i<n;i++){L.push(q);q=q.map((p,j)=>[p[0]+(q[(j+1)%4][0]-p[0])*.25,p[1]+(q[(j+1)%4][1]-p[1])*.25])}return L}
+function spiralSVG(it){const V=view(it),n=V.n??(V.n=4);let o='<svg viewBox="0 0 340 340" role="img" aria-label="Các hình vuông lồng nhau">';sqs(n).forEach((q,i)=>{o+=`<polygon points="${q.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="${['#2563eb','#10b981','#ff5a1f','#ec4899'][i%4]}" fill-opacity="${i===n-1?.45:.12}" stroke="#10203a" stroke-width="2"/>`});return o+'</svg>'}
+function spiralRead(it){const n=view(it).n,S=2*(1-Math.pow(5/8,n))/(3/8);return `$${n}$ hình vuông: $S_1+\\dots+S_{${n}}\\approx ${S.toFixed(3).replace('.','{,}')}$ $\\;\\to\\;\\dfrac{16}{3}\\approx5{,}33$`}
+function spiralTikz(it){const n=view(it).n;return '\\begin{tikzpicture}[scale=0.02]\n'+sqs(n).map(q=>'\\draw '+q.map(p=>`(${p[0].toFixed(1)},${(340-p[1]).toFixed(1)})`).join('--')+'--cycle;').join('\n')+'\n\\end{tikzpicture}'}
+
+/* ---------- biểu đồ tần số ---------- */
+function chP(it){const[l,f,hi,t]=it.chart.split(' # ');return{L:l.split('|'),F:f.split('|').map(Number),hi:+hi,t}}
+function chartHTML(it){const V=view(it),{L,F,hi,t}=chP(it),M=Math.max(...F),sel=V.sel??hi;return `<div class="chart">${L.map((x,i)=>`<button class="col ${i===hi?'hi':''} ${i===sel?'sel':''}" data-i="${i}"><b>${F[i]}</b><span class="colb" style="height:${F[i]/M*78}%"></span><span class="cl">${esc(x)}</span></button>`).join('')}</div><div class="figcap">${esc(t)}</div>`}
+function chartRead(it){const V=view(it),{L,F,hi}=chP(it),i=V.sel??hi,cf=F.slice(0,i+1).reduce((a,b)=>a+b,0),n=F.reduce((a,b)=>a+b,0);const [a,b]=L[i].replace(/[\[\)]/g,'').split(';');return `Nhóm $[${a.replace(',','{,}')};\\,${b.replace(',','{,}')})$: tần số $${F[i]}$, tần số tích lũy $${cf}$, giá trị đại diện $${((+a.replace(',','.')+ +b.replace(',','.'))/2).toString().replace('.','{,}')}$, cỡ mẫu $n=${n}$.`}
+function chartTikz(it){const{L,F,hi}=chP(it),M=Math.max(...F);return `\\begin{tikzpicture}[font=\\small]\n`+F.map((f,i)=>`\\fill[${i===hi?'orange':'blue!60'}] (${i*1.4},0) rectangle (${i*1.4+1.1},${(f/M*4).toFixed(2)}) node[above,xshift=-0.55cm,black]{${f}};\n\\node[below] at (${i*1.4+0.55},0) {$${L[i].replace(/,/g,'{,}')}$};`).join('\n')+`\n\\draw (-0.2,0)--(${F.length*1.4},0);\n\\end{tikzpicture}`}
+
+/* ---------- điều phối hình ---------- */
+const kind=it=>it.fig?'geo':it.chart?'chart':it.sp?it.sp.split('|')[0]:'';
+function figSVG(it,k){const t=kind(it);return t==='geo'?geoSVG(it,k):t==='circle'?cirSVG(it):t==='wave'?waveSVG(it):t==='spiral'?spiralSVG(it):t==='chart'?chartHTML(it):''}
+function figRead(it){const t=kind(it),V=view(it);let r='';
+ if(t==='geo'){r=it.reads.map(e=>{try{return new Function(...Object.keys(V.vars),'return '+e)(...Object.values(V.vars))}catch(x){return''}}).join('<br>')}
+ else if(t==='circle')r=cirRead(it);else if(t==='wave')r=waveRead(it);else if(t==='spiral')r=spiralRead(it);else if(t==='chart')r=chartRead(it);return r}
+function figTikz(it,k){const t=kind(it);return t==='geo'?geoTikz(it,k):t==='circle'?cirTikz(it):t==='wave'?waveTikz():t==='spiral'?spiralTikz(it):chartTikz(it)}
+function ctlHTML(it){const t=kind(it),V=view(it);let o='';
+ if(t==='geo'){o+=`<button class="fb" data-a="rot">⟳ Tự xoay</button><button class="fb" data-a="reset">Góc chuẩn</button>`;for(const v of it.vars)o+=`<label class="sl"><span>${md(v.lab)}</span><input type="range" min="${v.a}" max="${v.b}" step="0.01" value="${V.vars[v.n]}" data-v="${v.n}"></label>`}
+ if(t==='circle'){const{A}=cirParse(it);o+=`<label class="sl"><span>Chọn góc để quay</span><input type="range" min="0" max="${A.length-1}" step="1" value="${V.ci??Math.min(1,A.length-1)}" data-c="ci"></label>`}
+ if(t==='wave')o+=`<label class="sl"><span>Thời gian $t$ (phút)</span><input type="range" min="0" max="30" step="0.1" value="${V.t??0}" data-c="t"></label><button class="fb" data-a="play">▶ Chạy</button>`;
+ if(t==='spiral')o+=`<label class="sl"><span>Số hình vuông</span><input type="range" min="1" max="10" step="1" value="${V.n??4}" data-c="n"></label>`;
+ o+=`<button class="fb" data-a="tikz">TikZ</button><button class="fb" data-a="zoom">⤢ Phóng to</button>`;
+ return o}
+let timer=null;
+function mountFig(it){const box=document.getElementById('fig');if(!box)return;const V=view(it),t=kind(it);
+ box.innerHTML=`<div class="fsvg" id="fsvg"></div><div class="fread" id="fread"></div><div class="fctl">${ctlHTML(it)}</div>${t==='geo'?'<div class="fhint">Kéo hình để xoay 3D</div>':''}`;
+ tex(box.querySelector('.fctl'));drawFig(it);
+ const sv=document.getElementById('fsvg');
+ if(t==='geo'){let d=null;sv.onpointerdown=e=>{d=[e.clientX,e.clientY];sv.setPointerCapture(e.pointerId);stopTimer()};
+  sv.onpointermove=e=>{if(!d)return;V.yaw-=(e.clientX-d[0])*0.009;V.pitch=Math.max(-0.25,Math.min(1.45,V.pitch+(e.clientY-d[1])*0.009));d=[e.clientX,e.clientY];drawFig(it,true)};
+  sv.onpointerup=sv.onpointercancel=()=>{d=null}}
+ if(t==='chart')sv.onclick=e=>{const b=e.target.closest('.col');if(b){V.sel=+b.dataset.i;drawFig(it)}};
+ box.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{if(r.dataset.v)V.vars[r.dataset.v]=+r.value;else V[r.dataset.c]=+r.value;drawFig(it)});
+ box.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+  if(a==='reset'){stopTimer();V.yaw=-0.42;V.pitch=0.36;drawFig(it)}
+  else if(a==='rot'){if(timer){stopTimer()}else{b.classList.add('on');timer=setInterval(()=>{V.yaw-=0.012;drawFig(it,true)},30)}}
+  else if(a==='play'){if(timer){stopTimer()}else{b.classList.add('on');timer=setInterval(()=>{V.t=(V.t+0.1)%30;const r=box.querySelector('[data-c=t]');if(r)r.value=V.t;drawFig(it)},40)}}
+  else if(a==='zoom'){box.classList.toggle('big');b.textContent=box.classList.contains('big')?'✕ Thu nhỏ':'⤢ Phóng to'}
+  else if(a==='tikz')openTikz(figTikz(it,k))})}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;document.querySelectorAll('.fb.on').forEach(b=>b.classList.remove('on'))}}
+let lastRead='';
+function drawFig(it,fast){const sv=document.getElementById('fsvg');if(!sv)return;sv.innerHTML=figSVG(it,k);const r=figRead(it);if(r!==lastRead||!fast){lastRead=r;const fr=document.getElementById('fread');if(fr){fr.innerHTML=r;fr.style.display=r?'':'none';tex(fr)}}}
+function openTikz(code){const m=document.getElementById('tkm');m.querySelector('pre').textContent=code;m.hidden=false;m.querySelector('.cp').textContent='Sao chép'}
+
+/* ---------- bố cục cột: kéo giãn, thu gọn, đổi chỗ ---------- */
+const TT={a:'Đề bài',f:'Hình minh họa',s:'Lời giải chi tiết'};
+const LDEF={f:{order:['a','f','s'],w:{a:1,f:.9,s:1}},n:{order:['a','s'],w:{a:1,s:1}}};
+let LAY;try{LAY=JSON.parse(localStorage.getItem('lay2'))}catch(e){}
+if(!LAY||!LAY.f||!LAY.n)LAY=JSON.parse(JSON.stringify(LDEF));
+['f','n'].forEach(m=>{LAY[m].min=LAY[m].min||{};LAY[m].pf=LAY[m].pf||{};LAY[m].lh=LAY[m].lh||{}});
+const saveLay=()=>{try{localStorage.setItem('lay2',JSON.stringify(LAY))}catch(e){}};
+function panels(hasFig,body){const L=LAY[hasFig?'f':'n'];return L.order.map((p,i)=>{const txt=p!=='f';
+ const tools=`${txt?`<button class="tb" data-x="sz-" title="Chữ nhỏ hơn">A−</button><button class="tb" data-x="sz+" title="Chữ to hơn">A+</button><button class="tb" data-x="lh" title="Giãn dòng">↕</button><button class="tb" data-x="up" title="Cuộn lên">▲</button><button class="tb" data-x="dn" title="Cuộn xuống">▼</button>`:''}<button class="tb" data-x="left" title="Chuyển cột sang trái">◀</button><button class="tb" data-x="right" title="Chuyển cột sang phải">▶</button><button class="tb" data-x="max" title="Mở rộng cột này">⤢</button><button class="tb" data-x="min" title="Thu gọn cột">—</button>`;
+ return `${i?'<div class="gut" title="Kéo để chỉnh độ rộng"></div>':''}<section class="pn ${L.min[p]?'min':''}" data-p="${p}" style="flex:${L.w[p]} 1 0;--pf:${L.pf[p]||1};--lh:${L.lh[p]||1.55}"><div class="ph"><span class="tt">${TT[p]}</span><span class="tools">${tools}</span></div><div class="pb" ${p==='s'?'id="sc"':''}>${body[p]}</div></section>`}).join('')}
+function relayout(hasFig){const it=items[idx];const keepK=k;show(idx,true)}
+function bindLayout(hasFig){const m=hasFig?'f':'n',L=LAY[m],qv=document.getElementById('qv');
+ qv.querySelectorAll('.pn').forEach(pn=>{const p=pn.dataset.p,pb=pn.querySelector('.pb');
+  pn.querySelector('.ph').onclick=e=>{if(pn.classList.contains('min')&&!e.target.closest('.tb')){L.min[p]=0;saveLay();relayout(hasFig)}};
+  pn.querySelectorAll('.tb').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=b.dataset.x;
+   if(x==='sz+'||x==='sz-'){L.pf[p]=Math.max(.6,Math.min(1.8,(L.pf[p]||1)+(x==='sz+'?.1:-.1)));pn.style.setProperty('--pf',L.pf[p]);saveLay()}
+   else if(x==='lh'){const S=[1.35,1.55,1.8,2.1];L.lh[p]=S[(S.indexOf(L.lh[p]||1.55)+1)%S.length];pn.style.setProperty('--lh',L.lh[p]);saveLay()}
+   else if(x==='up'||x==='dn')pb.scrollBy({top:(x==='up'?-1:1)*pb.clientHeight*.6,behavior:'smooth'});
+   else if(x==='left'||x==='right'){const o=L.order,i=o.indexOf(p),j=i+(x==='left'?-1:1);if(j>=0&&j<o.length){[o[i],o[j]]=[o[j],o[i]];saveLay();relayout(hasFig)}}
+   else if(x==='min'){L.min[p]=1;saveLay();relayout(hasFig)}
+   else if(x==='max'){const all=L.order.every(q=>q===p||L.min[q]);L.order.forEach(q=>{L.min[q]=all?0:(q===p?0:1)});saveLay();relayout(hasFig)}})});
+ qv.querySelectorAll('.gut').forEach(g=>{g.onpointerdown=e=>{const a=g.previousElementSibling,b=g.nextElementSibling;if(a.classList.contains('min')||b.classList.contains('min'))return;g.setPointerCapture(e.pointerId);g.classList.add('on');
+   const wa=a.getBoundingClientRect().width,wb=b.getBoundingClientRect().width,x0=e.clientX,ga=+a.style.flexGrow||1,gb=+b.style.flexGrow||1,tot=ga+gb;
+   g.onpointermove=ev=>{let d=ev.clientX-x0;d=Math.max(-wa+120,Math.min(wb-120,d));const na=(wa+d)/(wa+wb)*tot,nb=tot-na;a.style.flexGrow=na;b.style.flexGrow=nb;L.w[a.dataset.p]=na;L.w[b.dataset.p]=nb};
+   g.onpointerup=g.onpointercancel=()=>{g.onpointermove=null;g.classList.remove('on');saveLay();const it=items[idx];if(kind(it))drawFig(it)}}})}
+document.getElementById('resetLay').onclick=()=>{LAY=JSON.parse(JSON.stringify(LDEF));['f','n'].forEach(m=>{LAY[m].min={};LAY[m].pf={};LAY[m].lh={}});saveLay();show(idx,true)};
+
+/* ---------- điều hướng ---------- */
+const order=items.map(i=>i.id);let idx=0,k=0;
+const viewEl=document.getElementById('view'),chips=document.getElementById('chips');
+const seen=new Set();
+function tex(el){if(window.renderMathInElement&&el)try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}}
+function drawChips(){const it=items[idx];chips.innerHTML=items.filter(x=>x.part===it.part).map(x=>`<button class="chip ${x.id===it.id?'on':''} ${seen.has(x.id)?'done':''}" data-id="${x.id}">${x.num}</button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===it.part&&location.hash!=='#dap-an'))}
+const PN=['','Phần I · Trắc nghiệm nhiều lựa chọn','Phần II · Trắc nghiệm đúng – sai','Phần III · Trả lời ngắn'];
+function show(i,keep){stopTimer();idx=Math.max(0,Math.min(items.length-1,i));if(!keep)k=0;const it=items[idx];document.getElementById('ctl').style.display='';document.getElementById('prog').style.display='';
+ const hasFig=!!kind(it);
+ let left='';
+ if(it.o.length)left=`<div class="opts">${it.o.map(([L,x])=>`<button class="opt" data-l="${L}"><span class="L">${L}</span><span>${x}</span></button>`).join('')}</div>`;
+ if(it.t.length)left=`<table class="tf"><tbody>${it.t.map(t=>`<tr><td>${t.k})</td><td>${t.x}</td><td><span class="badge" data-a="${t.a}">${t.a}</span></td></tr>`).join('')}</tbody></table>`;
+ if(it.part===3)left=`<div class="short"><span>Đáp số của lớp:</span><input id="inp" inputmode="decimal" placeholder="Nhập…" aria-label="Đáp số"><button class="cb" id="chk">Kiểm tra</button><span class="msg" id="msg"></span></div>`;
+ const head=`<div class="qh"><span class="qn">Câu ${it.num}</span><span class="qp">${PN[it.part]}</span></div><div class="stem">${md(it.q.join('<br>'))}</div>`;
+ const steps=`<div class="steps">${it.s.map((s,j)=>`<div class="st ${s.r?'res':''}"><span class="no">${s.r?'✓':j+1}</span><div class="tx">${md(s.x)}</div></div>`).join('')}</div><p class="hint">→ / Space: bước tiếp · ←: ẩn bước · PageDown/PageUp: đổi câu</p>`;
+ const body={a:`${head}${left}`,f:`<div class="figbox" id="fig"></div>`,s:steps};
+ viewEl.innerHTML=`<div class="qv" id="qv">${panels(hasFig,body)}</div>`;
+ bindLayout(hasFig);
+ tex(viewEl.querySelector('[data-p=a] .pb'));tex(viewEl.querySelector('[data-p=s] .pb'));lastRead='';mountFig(it);
+ viewEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.l===it.ans?'ok':'no')});
+ const chk=document.getElementById('chk');if(chk){const go=()=>{const v=document.getElementById('inp').value.trim().replace(',','.').replace('−','-'),a=+it.ans.replace(',','.');const ok=v!==''&&Math.abs(+v-a)<1e-9;const m=document.getElementById('msg');m.textContent=ok?'Chính xác!':'Chưa đúng, thử lại';m.style.color=ok?'var(--ok)':'var(--bad)'};chk.onclick=go;document.getElementById('inp').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()}}
+ if(location.hash!=='#'+it.id)history.replaceState(null,'','#'+it.id);
+ seen.add(it.id);drawChips();upd(false);const ch=chips.querySelector('.on');ch&&ch.scrollIntoView({block:'nearest',inline:'center'})}
+function upd(scroll=true){const it=items[idx],st=viewEl.querySelectorAll('.st');st.forEach((e,j)=>{e.classList.toggle('show',j<k);e.classList.toggle('cur',j===k-1)});
+ const done=k>=st.length;
+ viewEl.querySelectorAll('.opt').forEach(b=>{if(done&&b.dataset.l===it.ans)b.classList.add('ok')});
+ viewEl.querySelectorAll('.badge').forEach(b=>b.className='badge'+(done?' '+b.dataset.a:''));
+ if(done&&it.part===3){const m=document.getElementById('msg');if(m&&!m.textContent){m.textContent='Đáp số: '+it.ans.replace('-','−');m.style.color='var(--ok)'}}
+ if(it.fig)drawFig(it,true);
+ document.querySelector('#prog i').style.width=(st.length?k/st.length*100:0)+'%';
+ const nb=document.getElementById('nextS');nb.textContent=done?'Câu sau ▶':`Bước tiếp ▶ (${k}/${st.length})`;
+ if(scroll&&k>0){const e=st[k-1];e&&e.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function next(){const n=viewEl.querySelectorAll('.st').length;if(k<n){k++;upd()}else show(idx+1)}
+function prev(){if(k>0){k--;upd()}else show(idx-1)}
+function answers(){stopTimer();document.getElementById('ctl').style.display='none';document.getElementById('prog').style.display='none';
+ const p1=items.filter(i=>i.part===1),rows=[];for(let r=0;r<p1.length;r+=10)rows.push(p1.slice(r,r+10));
+ viewEl.innerHTML=`<div class="ansv"><h2 style="margin-top:0">Bảng đáp án</h2><h3>Phần I</h3><div class="scroll"><table class="ans">${rows.map(r=>`<tr>${r.map(i=>`<th><a href="#${i.id}">${i.num}</a></th>`).join('')}</tr><tr>${r.map(i=>`<td><b>${i.ans}</b></td>`).join('')}</tr>`).join('')}</table></div>
+ <h3>Phần II</h3><div class="scroll"><table class="ans"><tr><th>Câu</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>${items.filter(i=>i.part===2).map(i=>`<tr><td><a href="#${i.id}">${i.num}</a></td>${[...i.ans].map(c=>`<td><b style="color:${c==='Đ'?'var(--ok)':'var(--bad)'}">${c}</b></td>`).join('')}</tr>`).join('')}</table></div>
+ <h3>Phần III</h3><div class="scroll"><table class="ans"><tr>${items.filter(i=>i.part===3).map(i=>`<th><a href="#${i.id}">${i.num}</a></th>`).join('')}</tr><tr>${items.filter(i=>i.part===3).map(i=>`<td><b>${i.ans.replace('-','−')}</b></td>`).join('')}</tr></table></div>
+ <p class="note">Đã đối chiếu với file lời giải Mã đề 001: khớp toàn bộ, trừ Phần III câu 8 — file gốc ghi $0{,}2$ do nhầm $\\dfrac{AM}{AD}=\\dfrac15$; đúng là $\\dfrac{AM}{AD}=\\dfrac45$ nên $\\dfrac{SN}{SB}=0{,}8$.</p></div>`;
+ tex(viewEl);chips.innerHTML='';document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==='0'))}
+function route(){const h=location.hash.slice(1);if(h==='dap-an')return answers();const i=order.indexOf(h);show(i<0?0:i)}
+chips.onclick=e=>{const b=e.target.closest('.chip');if(b)show(order.indexOf(b.dataset.id))};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(!p){location.hash='dap-an';return}show(items.findIndex(i=>i.part===p))});
+document.getElementById('nextS').onclick=next;document.getElementById('hideS').onclick=()=>{if(k>0){k--;upd()}};
+document.getElementById('allS').onclick=()=>{k=viewEl.querySelectorAll('.st').length;upd()};
+document.getElementById('prevQ').onclick=()=>show(idx-1);document.getElementById('nextQ').onclick=()=>show(idx+1);
+document.addEventListener('keydown',e=>{if(location.hash==='#dap-an'||e.target.tagName==='INPUT'||!document.getElementById('tkm').hidden)return;
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+ else if(e.key==='PageDown'){e.preventDefault();show(idx+1)}else if(e.key==='PageUp'){e.preventDefault();show(idx-1)}});
+const tkm=document.getElementById('tkm');
+tkm.querySelector('.x').onclick=()=>{tkm.hidden=true};
+tkm.onclick=e=>{if(e.target===tkm)tkm.hidden=true};
+tkm.querySelector('.cp').onclick=async e=>{const t=tkm.querySelector('pre').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Đã sao chép ✓'}catch(x){const r=document.createRange();r.selectNodeContents(tkm.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Đã chọn — nhấn Ctrl+C'}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){tkm.hidden=true;const b=document.querySelector('.figbox.big');if(b)b.classList.remove('big')}});
+let fs=1;try{fs=+localStorage.getItem('fsk')||1}catch(e){}
+const setFs=v=>{fs=Math.round(Math.max(.7,Math.min(1.5,v))*100)/100;document.documentElement.style.setProperty('--k',fs);try{localStorage.setItem('fsk',fs)}catch(e){}};setFs(fs);
+document.getElementById('fm').onclick=()=>setFs(fs-.08);document.getElementById('fp').onclick=()=>setFs(fs+.08);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='dap-an'||h!==items[idx].id)route()});
+route();
+window.addEventListener('load',()=>{if(location.hash==='#dap-an')answers();else{viewEl.querySelectorAll('.pb').forEach(tex)}});
+}
+</script>
+<style>
+@keyframes dr{from{stroke-dashoffset:400}}
+line.draw{stroke-dasharray:400;animation:dr .9s ease-out}
+line.draw[stroke-dasharray="7 6"]{stroke-dasharray:7 6;animation:none}
+</style>
+</body>
+</html>
