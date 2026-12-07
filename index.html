@@ -17,7 +17,7 @@
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:linear-gradient(160deg,#f7fbff 0%,#eef7ff 55%,#fff6ee 100%);color:var(--ink);font:400 var(--fs)/1.55 "Lexend","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.005em;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+body{margin:0;background:linear-gradient(160deg,#f7fbff 0%,#eef7ff 55%,#fff6ee 100%);color:var(--ink);font:400 var(--fs)/1.55 "Lexend","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.005em;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 b{font-weight:800}
@@ -44,6 +44,7 @@ b{font-weight:800}
 .chip.done{border-color:var(--c2);color:var(--c2)}
 .chip.on{background:linear-gradient(135deg,#ff6a2b,#ec4899);border-color:transparent;color:#fff;transform:scale(1.08)}
 </style>
+<div class="topbar" id="topbar">
 <header class="top">
   <div class="ttl"><h1>Giải chi tiết đề cương cuối HK I — Toán 11</h1>
   <p>TT GDNN-GDTX Dĩ An · 2026–2027 · <b>GV: Thầy Thành Đạt · 0353.724.688</b></p></div>
@@ -59,9 +60,12 @@ b{font-weight:800}
   </div>
 </header>
 <nav class="chips" id="chips"></nav>
+</div>
+<button class="pill pt" id="pillT" aria-label="Hiện menu">☰ Câu <b id="pq">1</b></button>
+<button class="pill pb2" id="pillB" aria-label="Hiện nút điều khiển">▲ Điều khiển</button>
 
 <style>
-main{overflow:hidden;padding:1.6vh 2vw .8vh;width:100%;max-width:1920px;margin:0 auto}
+main{overflow:hidden;padding:1vh 1.4vw .6vh;transition:padding .25s;width:100%;max-width:1920px;margin:0 auto}
 .qv{height:100%;display:flex;align-items:stretch}
 .pn{display:flex;flex-direction:column;min-width:0;min-height:0;background:color-mix(in srgb,#fff 55%,transparent);border-radius:18px;transition:flex-grow .15s}
 .pn.min{flex:0 0 3.1em!important;cursor:pointer}
@@ -163,6 +167,7 @@ main{overflow:hidden;padding:1.6vh 2vw .8vh;width:100%;max-width:1920px;margin:0
 <div id="tkm" class="tkm" hidden><div class="tkb"><div class="tkh"><b>Mã TikZ của hình (theo góc nhìn hiện tại)</b><span class="sp"></span><button class="cb cp">Sao chép</button><button class="cb x">Đóng</button></div><pre></pre></div></div>
 <div class="prog" id="prog"><i></i></div>
 <div class="ctl" id="ctl">
+  <button class="cb" id="pin" title="Ghim thanh menu và điều khiển (phím H)">📌 Ghim</button>
   <button class="cb" id="prevQ">◀◀ Câu trước</button>
   <button class="cb" id="hideS">◀ Ẩn bước</button>
   <button class="cb main" id="nextS">Bước tiếp ▶</button>
@@ -1438,7 +1443,7 @@ function show(i,keep){stopTimer();idx=Math.max(0,Math.min(items.length-1,i));if(
  if(it.t.length)left=`<table class="tf"><tbody>${it.t.map(t=>`<tr><td>${t.k})</td><td>${t.x}</td><td><span class="badge" data-a="${t.a}">${t.a}</span></td></tr>`).join('')}</tbody></table>`;
  if(it.part===3)left=`<div class="short"><span>Đáp số của lớp:</span><input id="inp" inputmode="decimal" placeholder="Nhập…" aria-label="Đáp số"><button class="cb" id="chk">Kiểm tra</button><span class="msg" id="msg"></span></div>`;
  const head=`<div class="qh"><span class="qn">Câu ${it.num}</span><span class="qp">${PN[it.part]}</span></div><div class="stem">${md(it.q.join('<br>'))}</div>`;
- const steps=`<div class="steps">${it.s.map((s,j)=>`<div class="st ${s.r?'res':''}"><span class="no">${s.r?'✓':j+1}</span><div class="tx">${md(s.x)}</div></div>`).join('')}</div><p class="hint">→ / Space: bước tiếp · ←: ẩn bước · PageDown/PageUp: đổi câu</p>`;
+ const steps=`<div class="steps">${it.s.map((s,j)=>`<div class="st ${s.r?'res':''}"><span class="no">${s.r?'✓':j+1}</span><div class="tx">${md(s.x)}</div></div>`).join('')}</div><p class="hint">→ / Space: bước tiếp · ←: ẩn bước · PageDown/PageUp: đổi câu · rê chuột lên mép trên/dưới để hiện menu · H: ghim menu</p>`;
  const body={a:`${head}${left}`,f:`<div class="figbox" id="fig"></div>`,s:steps};
  viewEl.innerHTML=`<div class="qv" id="qv">${panels(hasFig,body)}</div>`;
  bindLayout(hasFig);
@@ -1446,7 +1451,7 @@ function show(i,keep){stopTimer();idx=Math.max(0,Math.min(items.length-1,i));if(
  viewEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.l===it.ans?'ok':'no')});
  const chk=document.getElementById('chk');if(chk){const go=()=>{const v=document.getElementById('inp').value.trim().replace(',','.').replace('−','-'),a=+it.ans.replace(',','.');const ok=v!==''&&Math.abs(+v-a)<1e-9;const m=document.getElementById('msg');m.textContent=ok?'Chính xác!':'Chưa đúng, thử lại';m.style.color=ok?'var(--ok)':'var(--bad)'};chk.onclick=go;document.getElementById('inp').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()}}
  if(location.hash!=='#'+it.id)history.replaceState(null,'','#'+it.id);
- seen.add(it.id);drawChips();upd(false);const ch=chips.querySelector('.on');ch&&ch.scrollIntoView({block:'nearest',inline:'center'})}
+ seen.add(it.id);drawChips();upd(false);const ch=chips.querySelector('.on');if(ch)chips.scrollLeft=ch.offsetLeft-chips.clientWidth/2+ch.offsetWidth/2}
 function upd(scroll=true){const it=items[idx],st=viewEl.querySelectorAll('.st');st.forEach((e,j)=>{e.classList.toggle('show',j<k);e.classList.toggle('cur',j===k-1)});
  const done=k>=st.length;
  viewEl.querySelectorAll('.opt').forEach(b=>{if(done&&b.dataset.l===it.ans)b.classList.add('ok')});
@@ -1493,5 +1498,38 @@ window.addEventListener('load',()=>{if(location.hash==='#dap-an')answers();else{
 line.draw{stroke-dasharray:400;animation:dr .9s ease-out}
 line.draw[stroke-dasharray="7 6"]{stroke-dasharray:7 6;animation:none}
 </style>
+<style>
+.topbar{position:fixed;left:0;right:0;top:0;z-index:20;transform:translateY(-105%);transition:transform .28s ease;box-shadow:0 10px 30px rgba(16,32,58,.18)}
+.ctl{position:fixed;left:0;right:0;bottom:8px;transform:translateY(130%);transition:transform .28s ease;box-shadow:0 -8px 26px rgba(16,32,58,.14);z-index:20}
+body.showT .topbar,body.pin .topbar{transform:none}
+body.showB .ctl,body.pin .ctl{transform:none}
+body.pin main{padding-top:calc(var(--tb,120px) + 1vh);padding-bottom:calc(var(--cb,64px) + .6vh)}
+.pill{position:fixed;z-index:15;border:0;border-radius:999px;font:700 15px/1 "Lexend",system-ui,sans-serif;padding:8px 14px;min-height:36px;color:#fff;background:rgba(37,99,235,.82);box-shadow:0 4px 14px rgba(37,99,235,.3);opacity:.55;transition:opacity .2s}
+.pill:hover{opacity:1}
+.pt{bottom:16px;left:10px}.pb2{bottom:16px;right:10px;background:rgba(255,106,43,.85)}
+body.pin .pill,body.showT .pt,body.showB .pb2{opacity:0;pointer-events:none}
+.prog{position:relative;z-index:21}
+#pin.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(max-width:900px){.topbar,.ctl{position:fixed}body.pin main{padding-top:0}}
+</style>
+<script>
+{
+const B=document.body,top=document.getElementById('topbar'),ctl=document.getElementById('ctl');let tT=0,tB=0,pin=false;
+try{pin=localStorage.getItem('pin')==='1'}catch(e){}
+const setVars=()=>{document.documentElement.style.setProperty('--tb',top.offsetHeight+'px');document.documentElement.style.setProperty('--cb',(ctl.offsetHeight+8)+'px')};
+new ResizeObserver(setVars).observe(top);new ResizeObserver(setVars).observe(ctl);
+const over=el=>el.matches(':hover')||el.contains(document.activeElement);
+const showT=ms=>{B.classList.add('showT');clearTimeout(tT);tT=setTimeout(function h(){if(over(top)){tT=setTimeout(h,800);return}B.classList.remove('showT')},ms||2200)};
+const showB=ms=>{B.classList.add('showB');clearTimeout(tB);tB=setTimeout(function h(){if(over(ctl)){tB=setTimeout(h,800);return}B.classList.remove('showB')},ms||2200)};
+const applyPin=()=>{B.classList.toggle('pin',pin);document.getElementById('pin').classList.toggle('on',pin);document.getElementById('pin').textContent=pin?'📌 Bỏ ghim':'📌 Ghim';try{localStorage.setItem('pin',pin?'1':'0')}catch(e){}};
+document.getElementById('pin').onclick=()=>{pin=!pin;applyPin()};
+document.getElementById('pillT').onclick=()=>showT(4000);document.getElementById('pillB').onclick=()=>showB(4000);
+document.addEventListener('mousemove',e=>{if(pin)return;if(e.clientY<70)showT();else if(e.clientY>innerHeight-90)showB()});
+top.addEventListener('mouseenter',()=>showT());ctl.addEventListener('mouseenter',()=>showB());
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='h'||e.key==='H'){pin=!pin;applyPin()}else if(e.key==='m'||e.key==='M')showT(3000)});
+const q=document.getElementById('pq'),updQ=()=>{const c=document.querySelector('.chip.on');q.textContent=c?c.textContent:'—'};new MutationObserver(updQ).observe(document.getElementById('chips'),{childList:true,subtree:true,attributes:true});updQ();
+applyPin();setVars();if(!pin){showT(2500);showB(2500)}
+}
+</script>
 </body>
 </html>
